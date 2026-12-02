@@ -33,7 +33,7 @@
                 'description' => $seoDescription,
                 'offers' => [
                     '@type' => 'Offer',
-                    'price' => '8000',
+                    'price' => '5000',
                     'priceCurrency' => 'NGN',
                 ],
             ];
@@ -711,6 +711,21 @@
                     </div>
                 </div>
 
+                <!-- Jos Founding Merchant Offer -->
+                <div class="max-w-3xl mx-auto rounded-2xl bg-blue-600 text-white px-5 py-4 sm:px-6 sm:py-4 shadow-lg shadow-blue-600/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+                    <div class="space-y-0.5">
+                        <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-blue-100">
+                            <span>Jos Founding Merchant Offer</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-white">
+                            First 50 shops get <span class="underline decoration-blue-200 underline-offset-2">free setup</span>, a <span class="underline decoration-blue-200 underline-offset-2">free first month</span>, and launch pricing locked for 12 months.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/2349046686176?text=Hi%20ShopManager%2C%20I%20want%20to%20claim%20the%20Jos%20Founding%20Merchant%20Offer" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-full bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs transition whitespace-nowrap">
+                        Claim Spot &rarr;
+                    </a>
+                </div>
+
                 <!-- 3 Pricing Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
 
@@ -719,31 +734,42 @@
                         <div class="space-y-6">
                             <div>
                                 <h3 class="font-display font-bold text-xl text-slate-900">Starter</h3>
-                                <p class="text-xs sm:text-sm text-slate-500 mt-1">For small shops</p>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">For small &amp; solo shops</p>
                             </div>
 
-                            <div class="flex flex-wrap items-baseline gap-1.5">
-                                <span class="billing-price font-display font-extrabold text-3xl sm:text-4xl text-slate-950 whitespace-nowrap" data-monthly="₦8,000" data-annual="₦6,400">₦8,000</span>
-                                <span class="text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">/ month</span>
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-baseline gap-1.5">
+                                    <span class="billing-price font-display font-extrabold text-3xl sm:text-4xl text-slate-950 whitespace-nowrap" data-monthly="₦5,000" data-annual="₦4,000">₦5,000</span>
+                                    <span class="text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">/ month</span>
+                                </div>
+                                <p class="billing-note text-[11px] font-medium text-slate-400" data-monthly="Billed monthly • cancel anytime" data-annual="Billed ₦48,000 / year">Billed monthly • cancel anytime</p>
                             </div>
 
-                            <ul class="space-y-4 text-xs sm:text-sm text-slate-600 pt-2">
+                            <ul class="space-y-3.5 text-xs sm:text-sm text-slate-600 pt-2">
                                 <li class="flex items-center gap-3">
                                     <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                     <span>POS &amp; online storefront</span>
                                 </li>
                                 <li class="flex items-center gap-3">
                                     <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Up to 150 products</span>
+                                    <span>Up to 150 products &amp; 2 staff logins</span>
                                 </li>
                                 <li class="flex items-center gap-3">
                                     <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                    <span>2 staff logins</span>
+                                    <span>58mm Bluetooth slip printing</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Cash + transfer split pay</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Daily sales totals &amp; WhatsApp receipts</span>
                                 </li>
                             </ul>
                         </div>
 
-                        <a href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm text-center transition">
+                        <a href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe%20to%20the%20Starter%20plan" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm text-center transition">
                             Get Started
                         </a>
                     </div>
@@ -760,32 +786,39 @@
                                 <p class="text-xs sm:text-sm text-slate-500 mt-1">For growing shops</p>
                             </div>
 
-                            <div class="flex flex-wrap items-baseline gap-1.5">
-                                <span class="billing-price font-display font-extrabold text-3xl sm:text-4xl text-blue-600 whitespace-nowrap" data-monthly="₦18,000" data-annual="₦14,400">₦18,000</span>
-                                <span class="text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">/ month</span>
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-baseline gap-1.5">
+                                    <span class="billing-price font-display font-extrabold text-3xl sm:text-4xl text-blue-600 whitespace-nowrap" data-monthly="₦10,000" data-annual="₦8,000">₦10,000</span>
+                                    <span class="text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">/ month</span>
+                                </div>
+                                <p class="billing-note text-[11px] font-medium text-slate-400" data-monthly="Billed monthly • cancel anytime" data-annual="Billed ₦96,000 / year">Billed monthly • cancel anytime</p>
                             </div>
 
-                            <ul class="space-y-4 text-xs sm:text-sm text-slate-600 pt-2">
+                            <ul class="space-y-3.5 text-xs sm:text-sm text-slate-600 pt-2">
+                                <li class="flex items-center gap-3">
+                                    <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Everything in Starter</span>
+                                </li>
                                 <li class="flex items-center gap-3">
                                     <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                     <span>Unlimited products &amp; staff</span>
                                 </li>
                                 <li class="flex items-center gap-3">
                                     <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                    <span>58mm receipt printing</span>
+                                    <span>Product click &amp; time analytics</span>
                                 </li>
                                 <li class="flex items-center gap-3">
                                     <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Cash &amp; transfer split pay</span>
+                                    <span>Paper receipt scanning (OCR)</span>
                                 </li>
                                 <li class="flex items-center gap-3">
                                     <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Daily sales reports</span>
+                                    <span>Share to WhatsApp Status</span>
                                 </li>
                             </ul>
                         </div>
 
-                        <a href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-blue-600/25 active:scale-95">
+                        <a href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe%20to%20the%20Pro%20plan" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-blue-600/25 active:scale-95">
                             Get Started &rarr;
                         </a>
                     </div>
@@ -798,12 +831,19 @@
                                 <p class="text-xs sm:text-sm text-slate-500 mt-1">For multiple branches</p>
                             </div>
 
-                            <div class="flex flex-wrap items-baseline gap-1.5">
-                                <span class="billing-price font-display font-extrabold text-3xl sm:text-4xl text-slate-950 whitespace-nowrap" data-monthly="₦45,000" data-annual="₦36,000">₦45,000</span>
-                                <span class="text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">/ month</span>
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-baseline gap-1.5">
+                                    <span class="billing-price font-display font-extrabold text-3xl sm:text-4xl text-slate-950 whitespace-nowrap" data-monthly="₦25,000" data-annual="₦20,000">₦25,000</span>
+                                    <span class="text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">/ month</span>
+                                </div>
+                                <p class="billing-note text-[11px] font-medium text-slate-400" data-monthly="Billed monthly • cancel anytime" data-annual="Billed ₦240,000 / year">Billed monthly • cancel anytime</p>
                             </div>
 
-                            <ul class="space-y-4 text-xs sm:text-sm text-slate-600 pt-2">
+                            <ul class="space-y-3.5 text-xs sm:text-sm text-slate-600 pt-2">
+                                <li class="flex items-center gap-3">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Everything in Pro</span>
+                                </li>
                                 <li class="flex items-center gap-3">
                                     <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                     <span>Up to 5 shop branches</span>
@@ -814,12 +854,12 @@
                                 </li>
                                 <li class="flex items-center gap-3">
                                     <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Custom domain &amp; support</span>
+                                    <span>Custom domain &amp; priority support</span>
                                 </li>
                             </ul>
                         </div>
 
-                        <a href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm text-center transition">
+                        <a href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe%20to%20the%20Multi-Store%20plan" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm text-center transition">
                             Get Started
                         </a>
                     </div>
@@ -1185,7 +1225,7 @@
                     <div class="min-w-0">
                         <div class="font-bold text-[11px] sm:text-xs text-white truncate">Open your store in 2 mins</div>
                         <div class="text-[10px] text-slate-400 truncate">
-                            Storefront, POS &amp; inventory from ₦8,000/mo
+                            Storefront, POS &amp; inventory from ₦5,000/mo
                         </div>
                     </div>
                 </div>
@@ -1335,6 +1375,11 @@
                 var prices = document.querySelectorAll('.billing-price');
                 for (var i = 0; i < prices.length; i++) {
                     prices[i].textContent = isAnnual ? prices[i].getAttribute('data-annual') : prices[i].getAttribute('data-monthly');
+                }
+
+                var notes = document.querySelectorAll('.billing-note');
+                for (var j = 0; j < notes.length; j++) {
+                    notes[j].textContent = isAnnual ? notes[j].getAttribute('data-annual') : notes[j].getAttribute('data-monthly');
                 }
             }
 

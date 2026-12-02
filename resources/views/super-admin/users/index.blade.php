@@ -537,9 +537,9 @@
                             <div>
                                 <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Plan</label>
                                 <select name="plan" x-model="selectedUser.plan" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600">
-                                    <option value="starter">Starter (₦8,000/mo)</option>
-                                    <option value="pro">Pro (₦18,000/mo)</option>
-                                    <option value="enterprise">Enterprise (₦45,000/mo)</option>
+                                    <option value="starter">Starter (₦5,000/mo)</option>
+                                    <option value="pro">Pro (₦10,000/mo)</option>
+                                    <option value="enterprise">Multi-Store (₦25,000/mo)</option>
                                     <option value="standard">Standard</option>
                                 </select>
                             </div>
