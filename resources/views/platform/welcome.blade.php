@@ -1022,7 +1022,15 @@
                         <p class="text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed">
                             The modern retail POS and multi-store inventory operating system for African boutiques, fashion merchants, and walk-in retailers.
                         </p>
-                        <div class="flex items-center gap-2.5 pt-1">
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                            <a
+                                href="mailto:info@shopmanager.name.ng"
+                                aria-label="Email ShopManager"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-600 text-xs font-bold transition"
+                            >
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                <span>info@shopmanager.name.ng</span>
+                            </a>
                             <a
                                 href="https://www.instagram.com/shopmanager19/"
                                 target="_blank"
