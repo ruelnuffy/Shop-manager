@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /super-admin
+Disallow: /cpanel-deploy
+Disallow: /checkout
+Disallow: /cart
+
+Sitemap: https://shopmanager.name.ng/sitemap.xml

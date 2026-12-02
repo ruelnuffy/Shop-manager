@@ -44,6 +44,56 @@ Route::get('/', function () {
 // Registered Stores & Boutiques Directory
 Route::get('/stores', [StoreDirectoryController::class, 'index'])->name('stores.index');
 
+// Dynamic XML Sitemap for SEO
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        ['loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'daily'],
+        ['loc' => route('stores.index'), 'priority' => '0.8', 'changefreq' => 'daily'],
+        ['loc' => route('register'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+    ];
+
+    $tenants = Tenant::where('status', 'active')->get(['slug', 'updated_at']);
+    foreach ($tenants as $tenant) {
+        $urls[] = [
+            'loc' => route('store.share', $tenant->slug),
+            'lastmod' => $tenant->updated_at?->toAtomString(),
+            'priority' => '0.8',
+            'changefreq' => 'daily',
+        ];
+    }
+
+    $products = Product::withoutTenancy()
+        ->where('status', 'active')
+        ->latest('updated_at')
+        ->limit(500)
+        ->get(['slug', 'updated_at']);
+
+    foreach ($products as $product) {
+        $urls[] = [
+            'loc' => route('products.show', $product->slug),
+            'lastmod' => $product->updated_at?->toAtomString(),
+            'priority' => '0.7',
+            'changefreq' => 'weekly',
+        ];
+    }
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
+    foreach ($urls as $item) {
+        $xml .= "  <url>\n";
+        $xml .= '    <loc>'.e($item['loc'])."</loc>\n";
+        if (! empty($item['lastmod'])) {
+            $xml .= '    <lastmod>'.e($item['lastmod'])."</lastmod>\n";
+        }
+        $xml .= '    <changefreq>'.$item['changefreq']."</changefreq>\n";
+        $xml .= '    <priority>'.$item['priority']."</priority>\n";
+        $xml .= "  </url>\n";
+    }
+    $xml .= '</urlset>';
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
+
 // Storefront Route (Storefront will be on a separate folder/subsystem)
 Route::get('/storefront', function (Request $request) {
     $tenant = null;

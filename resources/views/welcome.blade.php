@@ -11,7 +11,9 @@
             $secondaryColor = $currentTenant ? $currentTenant->setting('branding.palette.secondary', '#1a1a1a') : '#1a1a1a';
             $accentColor = $currentTenant ? $currentTenant->setting('branding.palette.accent', '#e8d8c8') : '#e8d8c8';
             $logoUrl = $currentTenant ? $currentTenant->setting('branding.logo_url') : null;
-            $resolvedLogo = $logoUrl ? ((str_starts_with($logoUrl, 'http://') || str_starts_with($logoUrl, 'https://')) ? $logoUrl : asset($logoUrl)) : asset('images/logo.png');
+            $resolvedLogo = $logoUrl ? ((str_starts_with($logoUrl, 'http://') || str_starts_with($logoUrl, 'https://')) ? $logoUrl : asset($logoUrl)) : asset('images/shopmanager-logo.png');
+            $storeSeoDesc = $brandName.' — '.$brandTagline.'. Browse our curated catalog and order online.';
+            $storeSeoUrl = $currentTenant ? route('store.share', $currentTenant->slug) : url()->current();
 
             $customHeroImage = $currentTenant ? $currentTenant->setting('storefront.hero_image') : null;
             $heroTitle = $currentTenant ? $currentTenant->setting('storefront.hero_title', $brandName) : $brandName;
@@ -37,6 +39,22 @@
             $aboutText = $currentTenant ? $currentTenant->aboutText() : 'High-fashion atelier and boutique brand based across Chrisbest Plaza in West of Mines, Jos, Plateau State. Specializing in silk dresses, artisan leather handbags, and handcrafted footwear.';
         @endphp
         <title>{{ $brandName }} &mdash; {{ $brandTagline }}</title>
+        <meta name="description" content="{{ $storeSeoDesc }}">
+        <meta name="robots" content="index, follow">
+        <link rel="canonical" href="{{ $storeSeoUrl }}">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="{{ $brandName }}">
+        <meta property="og:title" content="{{ $brandName }} — {{ $brandTagline }}">
+        <meta property="og:description" content="{{ $storeSeoDesc }}">
+        <meta property="og:url" content="{{ $storeSeoUrl }}">
+        <meta property="og:image" content="{{ $resolvedLogo }}">
+        <meta property="og:image:secure_url" content="{{ $resolvedLogo }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $brandName }} — {{ $brandTagline }}">
+        <meta name="twitter:description" content="{{ $storeSeoDesc }}">
+        <meta name="twitter:image" content="{{ $resolvedLogo }}">
+        <link rel="icon" type="image/png" href="{{ $logoUrl ? $resolvedLogo : asset('images/shopmanager-icon.png').'?v=3' }}">
+        <link rel="apple-touch-icon" href="{{ $logoUrl ? $resolvedLogo : asset('images/shopmanager-icon.png').'?v=3' }}">
 
         <!-- Google Fonts: Plus Jakarta Sans & Poppins (Sans-serif) -->
         <link rel="preconnect" href="https://fonts.googleapis.com">

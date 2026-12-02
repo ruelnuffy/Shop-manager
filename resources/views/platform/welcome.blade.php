@@ -4,9 +4,70 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ config('app.platform_name', 'ShopManager') }} &mdash; Modern Retail POS &amp; Inventory Operating System</title>
-        <link rel="icon" type="image/png" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
-        <link rel="apple-touch-icon" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
+        @php
+            $seoTitle = config('app.platform_name', 'ShopManager').' — Modern Retail POS, Online Storefront & Inventory OS';
+            $seoDescription = 'Run your boutique, fashion brand, or retail shop effortlessly with ShopManager. Counter POS, online storefront, WhatsApp receipts, inventory tracking, and staff payroll in one platform.';
+            $seoUrl = url('/');
+            $seoLogo = asset('images/shopmanager-logo.png');
+            $seoIcon = asset('images/shopmanager-icon.png').'?v=3';
+            $seoOrgSchema = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Organization',
+                'name' => config('app.platform_name', 'ShopManager'),
+                'url' => $seoUrl,
+                'logo' => $seoLogo,
+                'email' => 'info@shopmanager.name.ng',
+                'sameAs' => [
+                    'https://www.instagram.com/shopmanager19/',
+                    'https://x.com/ShopManager19',
+                ],
+            ];
+            $seoAppSchema = [
+                '@context' => 'https://schema.org',
+                '@type' => 'SoftwareApplication',
+                'name' => config('app.platform_name', 'ShopManager'),
+                'applicationCategory' => 'BusinessApplication',
+                'operatingSystem' => 'Web, Android, iOS',
+                'url' => $seoUrl,
+                'image' => $seoLogo,
+                'description' => $seoDescription,
+                'offers' => [
+                    '@type' => 'Offer',
+                    'price' => '8000',
+                    'priceCurrency' => 'NGN',
+                ],
+            ];
+        @endphp
+
+        <title>{{ $seoTitle }}</title>
+        <meta name="description" content="{{ $seoDescription }}">
+        <meta name="keywords" content="ShopManager, retail POS Nigeria, online storefront Nigeria, boutique inventory management, WhatsApp receipts, multi-store POS, fashion retail software">
+        <meta name="robots" content="index, follow">
+        <meta name="theme-color" content="#1d4ed8">
+        <link rel="canonical" href="{{ $seoUrl }}">
+
+        <!-- Open Graph / WhatsApp / Facebook -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="{{ config('app.platform_name', 'ShopManager') }}">
+        <meta property="og:title" content="{{ $seoTitle }}">
+        <meta property="og:description" content="{{ $seoDescription }}">
+        <meta property="og:url" content="{{ $seoUrl }}">
+        <meta property="og:image" content="{{ $seoLogo }}">
+        <meta property="og:image:secure_url" content="{{ $seoLogo }}">
+        <meta property="og:image:alt" content="{{ config('app.platform_name', 'ShopManager') }} Logo">
+
+        <!-- Twitter / X Card -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="@ShopManager19">
+        <meta name="twitter:title" content="{{ $seoTitle }}">
+        <meta name="twitter:description" content="{{ $seoDescription }}">
+        <meta name="twitter:image" content="{{ $seoLogo }}">
+
+        <link rel="icon" type="image/png" href="{{ $seoIcon }}">
+        <link rel="apple-touch-icon" href="{{ $seoIcon }}">
+
+        <script type="application/ld+json">{!! json_encode($seoOrgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+        <script type="application/ld+json">{!! json_encode($seoAppSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
         <!-- Google Fonts: Plus Jakarta Sans for UI & headlines -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
