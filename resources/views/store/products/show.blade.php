@@ -15,6 +15,9 @@
         <meta property="og:url" content="{{ route('products.show', $product->slug) }}">
         @if ($ogImage !== '')
             <meta property="og:image" content="{{ $ogImage }}">
+            <meta property="og:image:secure_url" content="{{ $ogImage }}">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:image" content="{{ $ogImage }}">
         @endif
     @endpush
     <x-slot name="header">

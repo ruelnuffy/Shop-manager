@@ -699,5 +699,7 @@
                 </div>
             </div>
         </footer>
+
+        @include('partials.whatsapp-share-script')
     </body>
 </html>
