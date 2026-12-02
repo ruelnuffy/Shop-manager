@@ -11,7 +11,7 @@
             $accentColor = $currentTenant ? $currentTenant->setting('branding.palette.accent', '#e0e7ff') : '#e0e7ff';
             $resolvedFavicon = $currentTenant && $currentTenant->setting('branding.logo_url')
                 ? (str_starts_with($currentTenant->setting('branding.logo_url'), 'http') ? $currentTenant->setting('branding.logo_url') : asset($currentTenant->setting('branding.logo_url')))
-                : asset('images/shopmanager-icon.png').'?v=2';
+                : asset('images/shopmanager-icon.png').'?v=3';
         @endphp
 
         <title>{{ $pageBrandTitle }}</title>

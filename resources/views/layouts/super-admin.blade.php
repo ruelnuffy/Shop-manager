@@ -6,8 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ?? 'Super Admin Cockpit' }} &bull; {{ config('app.platform_name', 'ShopManager') }}</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/shopmanager-icon.png') }}?v=2">
-    <link rel="apple-touch-icon" href="{{ asset('images/shopmanager-icon.png') }}?v=2">
+    <link rel="icon" type="image/png" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
+    <link rel="apple-touch-icon" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
 
     <!-- Proper Compiled Tailwind CSS & JS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
