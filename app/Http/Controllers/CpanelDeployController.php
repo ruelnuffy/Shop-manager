@@ -155,13 +155,29 @@ class CpanelDeployController extends Controller
 
                 case 'cleanup_test_stores':
                     $testTenants = DB::table('tenants')
-                        ->whereIn('slug', ['tester', 'jessis-classiq-store'])
+                        ->whereIn('slug', ['tester', 'tester1', 'jessis-classiq-store', 'rinret-style'])
+                        ->orWhereIn('name', ['tester1', 'Rinret Style'])
                         ->get(['id', 'name', 'slug']);
                     $tenantIds = $testTenants->pluck('id')->all();
 
                     if ($tenantIds !== []) {
-                        DB::transaction(function () use ($tenantIds): void {
-                            DB::table('users')->whereIn('tenant_id', $tenantIds)->delete();
+                        $fallbackTenantId = DB::table('tenants')
+                            ->whereNotIn('id', $tenantIds)
+                            ->orderBy('id')
+                            ->value('id');
+
+                        DB::transaction(function () use ($tenantIds, $fallbackTenantId): void {
+                            if ($fallbackTenantId) {
+                                DB::table('users')
+                                    ->whereIn('tenant_id', $tenantIds)
+                                    ->where('role', 'super_admin')
+                                    ->update(['tenant_id' => $fallbackTenantId]);
+                            }
+
+                            DB::table('users')
+                                ->whereIn('tenant_id', $tenantIds)
+                                ->where('role', '!=', 'super_admin')
+                                ->delete();
                             DB::table('site_visits')->whereIn('tenant_id', $tenantIds)->delete();
                             DB::table('tenants')->whereIn('id', $tenantIds)->delete();
                         });
