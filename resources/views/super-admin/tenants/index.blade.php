@@ -194,7 +194,7 @@
                                                 {{ $tenant->name }}
                                             </a>
                                             <span class="text-[11px] text-slate-400 truncate">
-                                                {{ $tenant->domain ?: ($tenant->subdomain ? $tenant->subdomain . '.' . config('tenancy.base_domain', 'houseoframah.name.ng') : $tenant->slug) }}
+                                                {{ $tenant->domain ?: ($tenant->subdomain ? $tenant->subdomain . '.' . config('tenancy.base_domain', 'shopmanager.name.ng') : $tenant->slug) }}
                                             </span>
                                         </div>
                                         @if ($owner)

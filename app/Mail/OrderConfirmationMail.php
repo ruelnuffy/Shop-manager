@@ -31,7 +31,7 @@ class OrderConfirmationMail extends Mailable
     public function envelope(): Envelope
     {
         $storeName = $this->tenant?->name ?? config('app.name', 'ShopManager');
-        $fromAddress = (string) config('mail.from.address', 'info@houseoframah.name.ng');
+        $fromAddress = (string) config('mail.from.address', 'info@shopmanager.name.ng');
         $replyToAddress = (string) ($this->tenant?->setting('contact.email') ?: $fromAddress);
 
         return new Envelope(
