@@ -312,6 +312,18 @@ class CpanelDeployController extends Controller
                     }
                     Artisan::call('storage:link');
                     $output = Artisan::output();
+
+                    $publicHtmlDir = realpath(base_path('../public_html'));
+                    if ($publicHtmlDir) {
+                        $webStorage = $publicHtmlDir.'/storage';
+                        if (is_link($webStorage)) {
+                            @unlink($webStorage);
+                        }
+                        if (! file_exists($webStorage)) {
+                            symlink(storage_path('app/public'), $webStorage);
+                            $output .= "\nLinked public_html/storage -> storage/app/public.";
+                        }
+                    }
                     break;
 
                 case 'optimize':
