@@ -1181,12 +1181,14 @@
                         </ul>
                     </div>
 
-                    <!-- Col 3: Resources -->
+                    <!-- Col 3: Resources & Legal -->
                     <div class="space-y-3">
-                        <div class="font-bold text-slate-900 uppercase tracking-wider text-xs">Resources</div>
+                        <div class="font-bold text-slate-900 uppercase tracking-wider text-xs">Resources &amp; Legal</div>
                         <ul class="space-y-2 text-xs sm:text-sm">
                             <li><a href="{{ route('stores.index') }}" class="hover:text-blue-600 transition">Stores Directory</a></li>
                             <li><a href="#faq" class="hover:text-blue-600 transition">Support &amp; FAQ</a></li>
+                            <li><a href="{{ route('legal.terms') }}" class="hover:text-blue-600 transition">Terms of Use</a></li>
+                            <li><a href="{{ route('legal.privacy') }}" class="hover:text-blue-600 transition">Privacy Policy</a></li>
                         </ul>
                     </div>
 
@@ -1195,6 +1197,10 @@
                 <div class="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-xs">
                     <div>
                         &copy; {{ date('Y') }} {{ config('app.platform_name', 'ShopManager') }}. All rights reserved.
+                    </div>
+                    <div class="flex items-center gap-5">
+                        <a href="{{ route('legal.terms') }}" class="hover:text-blue-600 transition">Terms of Use</a>
+                        <a href="{{ route('legal.privacy') }}" class="hover:text-blue-600 transition">Privacy Policy</a>
                     </div>
                 </div>
             </div>

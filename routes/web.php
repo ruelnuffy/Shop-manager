@@ -44,12 +44,18 @@ Route::get('/', function () {
 // Registered Stores & Boutiques Directory
 Route::get('/stores', [StoreDirectoryController::class, 'index'])->name('stores.index');
 
+// Legal Pages
+Route::view('/terms', 'platform.terms')->name('legal.terms');
+Route::view('/privacy', 'platform.privacy')->name('legal.privacy');
+
 // Dynamic XML Sitemap for SEO
 Route::get('/sitemap.xml', function () {
     $urls = [
         ['loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'daily'],
         ['loc' => route('stores.index'), 'priority' => '0.8', 'changefreq' => 'daily'],
         ['loc' => route('register'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+        ['loc' => route('legal.terms'), 'priority' => '0.4', 'changefreq' => 'yearly'],
+        ['loc' => route('legal.privacy'), 'priority' => '0.4', 'changefreq' => 'yearly'],
     ];
 
     $tenants = Tenant::where('status', 'active')->get(['slug', 'updated_at']);

@@ -20,7 +20,22 @@ class SeoMetadataTest extends TestCase
             ->assertSee('images/shopmanager-logo.png', false)
             ->assertSee('name="twitter:card" content="summary_large_image"', false)
             ->assertSee('application/ld+json', false)
-            ->assertSee('info@shopmanager.name.ng', false);
+            ->assertSee('info@shopmanager.name.ng', false)
+            ->assertSee(route('legal.terms'), false)
+            ->assertSee(route('legal.privacy'), false);
+    }
+
+    public function test_terms_and_privacy_pages_render_successfully(): void
+    {
+        $this->get('/terms')
+            ->assertOk()
+            ->assertSee('Terms of Use')
+            ->assertSee('info@shopmanager.name.ng');
+
+        $this->get('/privacy')
+            ->assertOk()
+            ->assertSee('Privacy Policy')
+            ->assertSee('Nigeria Data Protection Act');
     }
 
     public function test_sitemap_xml_lists_active_stores_and_products(): void
