@@ -189,7 +189,7 @@
                             Login
                         </a>
                         <a href="{{ route('register') }}" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition shadow-md shadow-blue-600/25 flex items-center gap-1 active:scale-95">
-                            <span>Try Free</span>
+                            <span>Get Started</span>
                             <span class="hidden xs:inline">&rarr;</span>
                         </a>
                     @endauth
@@ -543,10 +543,28 @@
                             'bg' => 'from-rose-500 to-pink-600',
                         ],
                         [
-                            'title' => 'Online Store Link',
-                            'desc' => 'Let buyers pay online with card or transfer.',
+                            'title' => 'Online Store & WhatsApp Proof',
+                            'desc' => 'Buyers see your bank account, transfer, and send payment proof straight to your WhatsApp.',
                             'image' => asset('images/features/online-store.jpg'),
                             'bg' => 'from-cyan-500 to-blue-600',
+                        ],
+                        [
+                            'title' => 'Share to WhatsApp Status',
+                            'desc' => 'Post any product photo and store link straight to WhatsApp Status in 1 tap.',
+                            'image' => asset('images/features/whatsapp-receipt.jpg'),
+                            'bg' => 'from-emerald-500 to-green-700',
+                        ],
+                        [
+                            'title' => 'Product Click & Time Analytics',
+                            'desc' => 'Monitor product link clicks and time on page to discover your best sellers.',
+                            'image' => asset('images/features/daily-sales.jpg'),
+                            'bg' => 'from-indigo-500 to-blue-700',
+                        ],
+                        [
+                            'title' => 'Scan Paper Receipts (OCR)',
+                            'desc' => 'Snap a photo of handwritten sales books and import items into your store records.',
+                            'image' => asset('images/features/print-receipt.jpg'),
+                            'bg' => 'from-sky-500 to-indigo-700',
                         ],
                         [
                             'title' => 'Multiple Shops',
@@ -845,8 +863,8 @@
                         <!-- Thermal Receipt Code Sample / Visual Ticket -->
                         <div class="bg-white rounded-2xl p-6 sm:p-7 font-mono text-xs sm:text-sm text-slate-900 shadow-xl max-w-sm mx-auto space-y-3.5 border-t-4 border-slate-900">
                             <div class="text-center space-y-1">
-                                <div class="font-extrabold text-sm sm:text-base uppercase tracking-tight">JESSI'S CLASSIQ STORE</div>
-                                <div class="text-xs text-slate-500 font-sans">Flagship Boutique &bull; Lagos</div>
+                                <div class="font-extrabold text-sm sm:text-base uppercase tracking-tight">DECENCY WEARS &amp; BAG VENTURES</div>
+                                <div class="text-xs text-slate-500 font-sans">West of Mines &bull; Jos, Plateau State</div>
                                 <div class="text-[10px] sm:text-xs text-slate-400">*** OFFICIAL STORE RECEIPT ***</div>
                             </div>
                             <div class="border-b border-dashed border-slate-300 my-2"></div>
@@ -1166,9 +1184,8 @@
                     </div>
                     <div class="min-w-0">
                         <div class="font-bold text-[11px] sm:text-xs text-white truncate">Open your store in 2 mins</div>
-                        <div class="text-[10px] text-slate-400 flex items-center gap-1 truncate">
-                            <span class="text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                            <span>4.9/5 by 300+ shops</span>
+                        <div class="text-[10px] text-slate-400 truncate">
+                            Storefront, POS &amp; inventory from ₦8,000/mo
                         </div>
                     </div>
                 </div>
