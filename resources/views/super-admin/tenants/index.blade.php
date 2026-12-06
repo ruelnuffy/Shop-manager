@@ -26,6 +26,76 @@
         </div>
     </div>
 
+    <!-- Quick Setup Merchant Card -->
+    <div class="p-5 rounded-2xl bg-gradient-to-r from-indigo-50 via-white to-blue-50 border border-indigo-200/80 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="space-y-1">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">
+                    Quick Merchant Setup
+                </span>
+                <h2 class="text-sm font-bold text-slate-900">Create a store &amp; send setup email in one step</h2>
+                <p class="text-xs text-slate-500">Enter only the business name and email — we'll create the active store, generate a temporary password, and email the setup guide + social links (CC'd to ruelnuffy@gmail.com).</p>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ route('super-admin.tenants.quick-setup') }}" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-start">
+            @csrf
+            <div class="lg:col-span-4">
+                <label for="quick_business_name" class="block text-[11px] font-semibold text-slate-700 mb-1">Business Name</label>
+                <input
+                    id="quick_business_name"
+                    type="text"
+                    name="business_name"
+                    value="{{ old('business_name') }}"
+                    required
+                    placeholder="e.g. AK Fashionmania"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:border-indigo-500 focus:ring-indigo-500"
+                >
+                @error('business_name')
+                    <p class="text-[11px] text-rose-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="lg:col-span-4">
+                <label for="quick_email" class="block text-[11px] font-semibold text-slate-700 mb-1">Merchant Email</label>
+                <input
+                    id="quick_email"
+                    type="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    required
+                    placeholder="e.g. owner@example.com"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:border-indigo-500 focus:ring-indigo-500"
+                >
+                @error('email')
+                    <p class="text-[11px] text-rose-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="lg:col-span-2">
+                <label for="quick_plan" class="block text-[11px] font-semibold text-slate-700 mb-1">Plan</label>
+                <select
+                    id="quick_plan"
+                    name="plan"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:border-indigo-500 focus:ring-indigo-500"
+                >
+                    <option value="starter" {{ old('plan', 'starter') === 'starter' ? 'selected' : '' }}>Starter (₦5k)</option>
+                    <option value="pro" {{ old('plan') === 'pro' ? 'selected' : '' }}>Pro (₦10k)</option>
+                    <option value="enterprise" {{ old('plan') === 'enterprise' ? 'selected' : '' }}>Multi-Store (₦25k)</option>
+                </select>
+            </div>
+
+            <div class="lg:col-span-2 sm:self-end">
+                <button
+                    type="submit"
+                    class="w-full px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs cursor-pointer"
+                >
+                    Create &amp; Send Email
+                </button>
+            </div>
+        </form>
+    </div>
+
     <!-- KPI Metric Summary Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-between">

@@ -4,17 +4,24 @@ namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\ImpersonationController;
+use App\Mail\MerchantStoreSetupMail;
 use App\Models\Order;
+use App\Models\ShopLocation;
 use App\Models\SiteVisit;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\CurrentTenant;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 class TenantController extends Controller
 {
@@ -194,6 +201,126 @@ class TenantController extends Controller
 
         return redirect()->route('super-admin.tenants.show', $tenant)
             ->with('status', "Store '{$tenant->name}' provisioned successfully with owner {$validated['admin_email']}!");
+    }
+
+    /**
+     * Quickly provision a new tenant store & merchant admin using only business name and email,
+     * then send the onboarding setup email (with a copy to the platform owner).
+     */
+    public function quickSetup(Request $request): RedirectResponse
+    {
+        $request->merge([
+            'email' => strtolower(trim((string) $request->input('email'))),
+            'business_name' => trim((string) $request->input('business_name')),
+        ]);
+
+        $validated = $request->validate([
+            'business_name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
+            'plan' => ['nullable', 'string', 'in:starter,pro,enterprise'],
+        ]);
+
+        $storeName = $validated['business_name'];
+        $email = $validated['email'];
+        $plan = $validated['plan'] ?? 'starter';
+        $temporaryPassword = 'Sm'.Str::random(8).'!';
+
+        [$tenant, $user] = DB::transaction(function () use ($storeName, $email, $plan, $temporaryPassword): array {
+            $baseSlug = Str::slug($storeName) ?: 'store';
+            $reserved = config('tenancy.reserved_subdomains', ['www', 'app', 'admin', 'api', 'mail', 'billing', 'support', 'status']);
+
+            if (in_array($baseSlug, $reserved, true)) {
+                $baseSlug .= '-store';
+            }
+
+            $slug = $baseSlug;
+            $counter = 1;
+            while (Tenant::where('slug', $slug)->orWhere('subdomain', $slug)->exists()) {
+                $counter++;
+                $slug = "{$baseSlug}-{$counter}";
+            }
+
+            $tenant = Tenant::create([
+                'name' => $storeName,
+                'slug' => $slug,
+                'subdomain' => $slug,
+                'plan' => $plan,
+                'status' => 'active',
+                'subscription_started_at' => now(),
+                'subscription_expires_at' => now()->addMonth(),
+                'settings' => [
+                    'currency' => 'NGN',
+                    'currency_symbol' => '₦',
+                    'branding' => [
+                        'name' => $storeName,
+                        'tagline' => 'Curated Collection • Powered by '.config('app.platform_name', 'ShopManager'),
+                        'invoice_header' => $storeName,
+                    ],
+                    'features' => [
+                        'storefront' => true,
+                        'payroll' => true,
+                        'ocr' => true,
+                    ],
+                ],
+            ]);
+
+            app(CurrentTenant::class)->set($tenant);
+
+            foreach (['admin', 'staff', 'customer'] as $roleName) {
+                Role::firstOrCreate(['name' => $roleName, 'guard_name' => 'web']);
+            }
+
+            ShopLocation::create([
+                'tenant_id' => $tenant->id,
+                'name' => "{$storeName} — Main Store",
+                'slug' => "{$slug}-main",
+                'address' => 'Main Retail Branch',
+                'city' => 'Jos',
+                'state' => 'Plateau State',
+                'country' => 'Nigeria',
+                'latitude' => 9.8965272,
+                'longitude' => 8.8583309,
+                'email' => $email,
+                'opening_hours' => 'Mon - Sat: 9:00 AM - 6:00 PM',
+                'is_primary' => true,
+            ]);
+
+            $user = User::create([
+                'tenant_id' => $tenant->id,
+                'name' => $storeName,
+                'email' => $email,
+                'password' => Hash::make($temporaryPassword),
+                'role' => 'admin',
+                'email_verified_at' => now(),
+            ]);
+
+            $user->assignRole('admin');
+            app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+            return [$tenant, $user];
+        });
+
+        $mailSent = true;
+        try {
+            Mail::to($user->email)
+                ->cc('ruelnuffy@gmail.com')
+                ->send(new MerchantStoreSetupMail($user, $tenant, $temporaryPassword));
+        } catch (\Throwable $e) {
+            $mailSent = false;
+            Log::warning('Failed to send quick-setup merchant email', [
+                'tenant_id' => $tenant->id,
+                'user_id' => $user->id,
+                'email' => $user->email,
+                'error' => $e->getMessage(),
+            ]);
+        }
+
+        $message = $mailSent
+            ? "Store '{$tenant->name}' created for {$user->email} (Temp Password: {$temporaryPassword}). Setup email sent to {$user->email} & CC'd to ruelnuffy@gmail.com."
+            : "Store '{$tenant->name}' created for {$user->email} (Temp Password: {$temporaryPassword}), but the setup email could not be delivered right now. Please share the credentials manually.";
+
+        return redirect()->route('super-admin.tenants.index')
+            ->with('status', $message);
     }
 
     /**

@@ -286,6 +286,7 @@ Route::prefix('super-admin')
     ->group(function () {
         Route::get('/', [SuperAdmin\DashboardController::class, 'index'])->name('dashboard');
         Route::get('/tenants', [SuperAdmin\TenantController::class, 'index'])->name('tenants.index');
+        Route::post('/tenants/quick-setup', [SuperAdmin\TenantController::class, 'quickSetup'])->name('tenants.quick-setup');
         Route::get('/tenants/create', [SuperAdmin\TenantController::class, 'create'])->name('tenants.create');
         Route::post('/tenants', [SuperAdmin\TenantController::class, 'store'])->name('tenants.store');
         Route::get('/tenants/{tenant}', [SuperAdmin\TenantController::class, 'show'])->name('tenants.show');
