@@ -85,7 +85,7 @@
                         <span class="text-[11px] text-purple-700 font-semibold" x-text="cycle === 'annual' ? '₦240,000 / year' : '₦25,000 / month'">₦25,000 / month</span>
                     </label>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1.5">You'll be redirected to Paystack to complete payment and activate your store immediately.</p>
+                <p class="text-[11px] text-slate-500 mt-1.5">Explore your dashboard right after signup — pay via Paystack anytime to activate your store.</p>
             </div>
         @endif
 

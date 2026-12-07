@@ -13,7 +13,7 @@ class PaystackSubscriptionFlowTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_merchant_signup_redirects_to_paystack_checkout_with_plan_code(): void
+    public function test_merchant_signup_lands_on_dashboard_and_can_checkout_via_paystack(): void
     {
         Mail::fake();
         Http::fake([
@@ -37,12 +37,23 @@ class PaystackSubscriptionFlowTest extends TestCase
             'billing_cycle' => 'monthly',
         ]);
 
-        $response->assertRedirect('https://checkout.paystack.com/pro-monthly-123');
+        $response->assertRedirect(route('admin.dashboard', absolute: false));
 
         $tenant = Tenant::where('slug', 'plateau-threads')->first();
         $this->assertNotNull($tenant);
         $this->assertSame('pending', $tenant->status);
         $this->assertSame('pro', $tenant->plan);
+
+        // Merchant can preview their dashboard before paying
+        $this->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Pay with Paystack');
+
+        // When ready, merchant initiates Paystack checkout
+        $this->post(route('admin.billing.checkout'), [
+            'plan' => 'pro',
+            'billing_cycle' => 'monthly',
+        ])->assertRedirect('https://checkout.paystack.com/pro-monthly-123');
 
         Http::assertSent(function ($request) {
             return $request->url() === 'https://api.paystack.co/transaction/initialize'

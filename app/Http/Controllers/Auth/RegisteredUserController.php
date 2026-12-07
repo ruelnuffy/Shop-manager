@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Admin\BillingController;
 use App\Http\Controllers\Controller;
 use App\Mail\NewAccountRegisteredMail;
 use App\Models\ShopLocation;
@@ -79,6 +78,8 @@ class RegisteredUserController extends Controller
                     $chosenPlan = 'starter';
                 }
 
+                $billingCycle = $request->input('billing_cycle') === 'annual' ? 'annual' : 'monthly';
+
                 $tenant = Tenant::create([
                     'name' => $storeName,
                     'slug' => $slug,
@@ -98,6 +99,9 @@ class RegisteredUserController extends Controller
                         'contact' => [
                             'phone' => $phone,
                             'whatsapp' => preg_replace('/\D+/', '', $phone),
+                        ],
+                        'subscription' => [
+                            'billing_cycle' => $billingCycle,
                         ],
                     ],
                 ]);
@@ -159,20 +163,8 @@ class RegisteredUserController extends Controller
                 ]);
             }
 
-            $billingCycle = $request->input('billing_cycle') === 'annual' ? 'annual' : 'monthly';
-            $checkoutUrl = BillingController::initializePaystackCheckout(
-                $user->tenant,
-                $user,
-                (string) ($user->tenant->plan ?: 'starter'),
-                $billingCycle
-            );
-
-            if ($checkoutUrl) {
-                return redirect()->away($checkoutUrl);
-            }
-
-            return redirect()->route('admin.billing.index', ['cycle' => $billingCycle])
-                ->with('success', 'Your store ('.$user->tenant->name.') has been created! Complete your Paystack subscription payment below to unlock all features.');
+            return redirect(route('admin.dashboard', absolute: false))
+                ->with('success', 'Welcome to '.config('app.platform_name', 'ShopManager')."! Your store ({$user->tenant->name}) is created. Complete your Paystack payment anytime to unlock all features.");
         }
 
         // Tenant Storefront Customer Registration
