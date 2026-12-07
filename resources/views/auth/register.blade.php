@@ -14,7 +14,7 @@
     <form
         method="POST"
         action="{{ route('register') }}"
-        x-data="{ showPass: false, showConfirm: false, storeName: '{{ old('store_name', '') }}', plan: '{{ request('plan', old('plan', 'starter')) }}' }"
+        x-data="{ showPass: false, showConfirm: false, storeName: '{{ old('store_name', '') }}', plan: '{{ request('plan', old('plan', 'starter')) }}', cycle: '{{ request('cycle', old('billing_cycle', 'monthly')) === 'annual' ? 'annual' : 'monthly' }}' }"
         class="space-y-4"
     >
         @csrf
@@ -49,14 +49,21 @@
 
             <!-- Starting Plan Selection -->
             <div>
-                <x-input-label for="plan" :value="__('Select Plan')" />
+                <div class="flex items-center justify-between gap-2">
+                    <x-input-label for="plan" :value="__('Select Plan')" />
+                    <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 text-[10px]">
+                        <input type="hidden" name="billing_cycle" :value="cycle">
+                        <button type="button" @click="cycle = 'monthly'" :class="cycle === 'monthly' ? 'bg-blue-600 text-white font-bold' : 'text-slate-600 font-semibold'" class="px-2.5 py-1 rounded-full transition cursor-pointer">Monthly</button>
+                        <button type="button" @click="cycle = 'annual'" :class="cycle === 'annual' ? 'bg-blue-600 text-white font-bold' : 'text-slate-600 font-semibold'" class="px-2.5 py-1 rounded-full transition cursor-pointer">Annual -20%</button>
+                    </div>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-1.5">
                     <label class="cursor-pointer border rounded-xl p-3 flex flex-col justify-between gap-2 transition hover:border-blue-400 bg-white" :class="plan === 'starter' ? 'border-blue-600 bg-blue-50/40 ring-1 ring-blue-600' : 'border-slate-200'">
                         <div class="flex items-start justify-between gap-2">
                             <span class="text-xs font-bold text-slate-900 leading-tight">Starter</span>
                             <input type="radio" name="plan" value="starter" x-model="plan" class="text-blue-600 focus:ring-blue-500 shrink-0 mt-0.5">
                         </div>
-                        <span class="text-[11px] text-emerald-700 font-semibold">₦5,000 / month</span>
+                        <span class="text-[11px] text-emerald-700 font-semibold" x-text="cycle === 'annual' ? '₦48,000 / year' : '₦5,000 / month'">₦5,000 / month</span>
                     </label>
 
                     <label class="relative cursor-pointer border rounded-xl p-3 flex flex-col justify-between gap-2 transition hover:border-blue-400 bg-white" :class="plan === 'pro' ? 'border-blue-600 bg-blue-50/40 ring-1 ring-blue-600' : 'border-slate-200'">
@@ -67,7 +74,7 @@
                             </div>
                             <input type="radio" name="plan" value="pro" x-model="plan" class="text-blue-600 focus:ring-blue-500 shrink-0 mt-0.5">
                         </div>
-                        <span class="text-[11px] text-blue-700 font-semibold">₦10,000 / month</span>
+                        <span class="text-[11px] text-blue-700 font-semibold" x-text="cycle === 'annual' ? '₦96,000 / year' : '₦10,000 / month'">₦10,000 / month</span>
                     </label>
 
                     <label class="cursor-pointer border rounded-xl p-3 flex flex-col justify-between gap-2 transition hover:border-blue-400 bg-white" :class="plan === 'enterprise' ? 'border-blue-600 bg-blue-50/40 ring-1 ring-blue-600' : 'border-slate-200'">
@@ -75,9 +82,10 @@
                             <span class="text-xs font-bold text-slate-900 leading-tight">Multi-Store</span>
                             <input type="radio" name="plan" value="enterprise" x-model="plan" class="text-blue-600 focus:ring-blue-500 shrink-0 mt-0.5">
                         </div>
-                        <span class="text-[11px] text-purple-700 font-semibold">₦25,000 / month</span>
+                        <span class="text-[11px] text-purple-700 font-semibold" x-text="cycle === 'annual' ? '₦240,000 / year' : '₦25,000 / month'">₦25,000 / month</span>
                     </label>
                 </div>
+                <p class="text-[11px] text-slate-500 mt-1.5">You'll be redirected to Paystack to complete payment and activate your store immediately.</p>
             </div>
         @endif
 

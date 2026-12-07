@@ -70,9 +70,28 @@
                                 </tr>
                             </table>
 
+                            @if (! empty($paymentUrl) || ($tenant->status ?? '') === 'pending')
+                                <!-- Paystack Activation Box -->
+                                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#fef3c7; border:1px solid #fcd34d; border-radius:14px; margin-bottom:24px;">
+                                    <tr>
+                                        <td style="padding:20px 24px; text-align:center;">
+                                            <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:#92400e; margin-bottom:6px;">
+                                                Complete Payment to Activate Your Store
+                                            </div>
+                                            <p style="margin:0 0 16px; font-size:14px; line-height:1.5; color:#78350f;">
+                                                Click below to pay for your <strong style="text-transform:capitalize;">{{ $tenant->plan ?? 'Starter' }}</strong> subscription securely via Paystack. Your store unlocks automatically right after payment.
+                                            </p>
+                                            <a href="{{ $paymentUrl ?: $billingUrl }}" style="display:inline-block; background-color:#2563eb; color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; padding:14px 28px; border-radius:999px;">
+                                                Pay &amp; Activate with Paystack &rarr;
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            @endif
+
                             <!-- Primary CTA -->
                             <div style="text-align:center; margin-bottom:28px;">
-                                <a href="{{ $loginUrl }}" style="display:inline-block; background-color:#2563eb; color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; padding:14px 28px; border-radius:999px;">
+                                <a href="{{ $loginUrl }}" style="display:inline-block; background-color:#0f172a; color:#ffffff; font-size:14px; font-weight:700; text-decoration:none; padding:12px 26px; border-radius:999px;">
                                     Log In to Your Dashboard &rarr;
                                 </a>
                             </div>

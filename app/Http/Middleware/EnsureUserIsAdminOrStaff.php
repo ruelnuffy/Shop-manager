@@ -27,14 +27,14 @@ class EnsureUserIsAdminOrStaff
             }
         }
 
-        if ($tenant && ! $tenant->isActive() && ! $request->routeIs('admin.dashboard')) {
+        if ($tenant && ! $tenant->isActive() && ! $request->routeIs('admin.dashboard', 'admin.billing.*')) {
             if ($request->expectsJson()) {
-                abort(403, 'Your plan is pending activation.');
+                abort(403, 'Your plan is pending payment.');
             }
 
             return redirect()
-                ->route('admin.dashboard')
-                ->with('error', 'Your plan is pending activation. Please message us on WhatsApp to activate your plan.');
+                ->route('admin.billing.index')
+                ->with('error', 'Your plan is pending payment. Complete your Paystack subscription below to unlock your store.');
         }
 
         return $next($request);

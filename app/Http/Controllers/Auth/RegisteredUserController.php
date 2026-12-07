@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Http\Controllers\Admin\BillingController;
 use App\Http\Controllers\Controller;
 use App\Mail\NewAccountRegisteredMail;
 use App\Models\ShopLocation;
@@ -52,6 +53,7 @@ class RegisteredUserController extends Controller
                 'phone' => ['required', 'string', 'max:30'],
                 'password' => ['required', 'confirmed', Rules\Password::defaults()],
                 'plan' => ['nullable', 'string', 'in:starter,pro,enterprise'],
+                'billing_cycle' => ['nullable', 'string', 'in:monthly,annual'],
             ]);
 
             $phone = trim($request->string('phone')->toString());
@@ -146,7 +148,9 @@ class RegisteredUserController extends Controller
             Auth::login($user);
 
             try {
-                Mail::to('ruelnuffy@gmail.com')->send(new NewAccountRegisteredMail($user, $user->tenant));
+                Mail::to('ruelnuffy@gmail.com')
+                    ->cc('shopmanager19@gmail.com')
+                    ->send(new NewAccountRegisteredMail($user, $user->tenant));
             } catch (\Throwable $e) {
                 Log::warning('Failed to send new account registration email', [
                     'user_id' => $user->id,
@@ -155,18 +159,20 @@ class RegisteredUserController extends Controller
                 ]);
             }
 
-            $whatsappText = rawurlencode(
-                "Hello ShopManager! I just registered my store \"{$user->tenant->name}\" ({$user->tenant->plan} plan). Name: {$user->name}, Email: {$user->email}, Phone: {$user->phone}. Please help me activate my plan."
+            $billingCycle = $request->input('billing_cycle') === 'annual' ? 'annual' : 'monthly';
+            $checkoutUrl = BillingController::initializePaystackCheckout(
+                $user->tenant,
+                $user,
+                (string) ($user->tenant->plan ?: 'starter'),
+                $billingCycle
             );
 
-            return redirect(route('admin.dashboard', absolute: false))
-                ->with('success', 'Welcome to '.config('app.platform_name', 'ShopManager')."! Your store ({$user->tenant->name}) is live and ready.")
-                ->with('whatsapp_onboarding', [
-                    'store_name' => $user->tenant->name,
-                    'plan' => $user->tenant->plan,
-                    'phone' => $user->phone,
-                    'whatsapp_url' => "https://wa.me/2349046686176?text={$whatsappText}",
-                ]);
+            if ($checkoutUrl) {
+                return redirect()->away($checkoutUrl);
+            }
+
+            return redirect()->route('admin.billing.index', ['cycle' => $billingCycle])
+                ->with('success', 'Your store ('.$user->tenant->name.') has been created! Complete your Paystack subscription payment below to unlock all features.');
         }
 
         // Tenant Storefront Customer Registration

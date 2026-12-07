@@ -21,6 +21,7 @@ class MerchantStoreSetupMail extends Mailable
         public User $user,
         public Tenant $tenant,
         public string $temporaryPassword,
+        public ?string $paymentUrl = null,
     ) {}
 
     /**
@@ -47,6 +48,8 @@ class MerchantStoreSetupMail extends Mailable
             with: [
                 'platformName' => config('app.platform_name', 'ShopManager'),
                 'loginUrl' => $baseUrl.'/login',
+                'billingUrl' => $baseUrl.'/admin/billing',
+                'paymentUrl' => $this->paymentUrl,
                 'storefrontUrl' => $baseUrl.'/s/'.$this->tenant->slug,
                 'logoUrl' => $baseUrl.'/images/shopmanager-logo.png',
                 'instagramUrl' => 'https://www.instagram.com/shopmanager19/',

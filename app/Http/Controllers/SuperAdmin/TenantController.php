@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\SuperAdmin;
 
+use App\Http\Controllers\Admin\BillingController;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\ImpersonationController;
 use App\Mail\MerchantStoreSetupMail;
@@ -218,14 +219,18 @@ class TenantController extends Controller
             'business_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
             'plan' => ['nullable', 'string', 'in:starter,pro,enterprise'],
+            'billing_cycle' => ['nullable', 'string', 'in:monthly,annual'],
+            'billing_mode' => ['nullable', 'string', 'in:paystack,active'],
         ]);
 
         $storeName = $validated['business_name'];
         $email = $validated['email'];
         $plan = $validated['plan'] ?? 'starter';
+        $billingCycle = ($validated['billing_cycle'] ?? 'monthly') === 'annual' ? 'annual' : 'monthly';
+        $billingMode = ($validated['billing_mode'] ?? 'paystack') === 'active' ? 'active' : 'paystack';
         $temporaryPassword = 'Sm'.Str::random(8).'!';
 
-        [$tenant, $user] = DB::transaction(function () use ($storeName, $email, $plan, $temporaryPassword): array {
+        [$tenant, $user] = DB::transaction(function () use ($storeName, $email, $plan, $billingMode, $billingCycle, $temporaryPassword): array {
             $baseSlug = Str::slug($storeName) ?: 'store';
             $reserved = config('tenancy.reserved_subdomains', ['www', 'app', 'admin', 'api', 'mail', 'billing', 'support', 'status']);
 
@@ -240,14 +245,18 @@ class TenantController extends Controller
                 $slug = "{$baseSlug}-{$counter}";
             }
 
+            $isActiveImmediately = $billingMode === 'active';
+
             $tenant = Tenant::create([
                 'name' => $storeName,
                 'slug' => $slug,
                 'subdomain' => $slug,
                 'plan' => $plan,
-                'status' => 'active',
-                'subscription_started_at' => now(),
-                'subscription_expires_at' => now()->addMonth(),
+                'status' => $isActiveImmediately ? 'active' : 'pending',
+                'subscription_started_at' => $isActiveImmediately ? now() : null,
+                'subscription_expires_at' => $isActiveImmediately
+                    ? ($billingCycle === 'annual' ? now()->addYear() : now()->addMonth())
+                    : null,
                 'settings' => [
                     'currency' => 'NGN',
                     'currency_symbol' => '₦',
@@ -260,6 +269,9 @@ class TenantController extends Controller
                         'storefront' => true,
                         'payroll' => true,
                         'ocr' => true,
+                    ],
+                    'subscription' => [
+                        'billing_cycle' => $billingCycle,
                     ],
                 ],
             ]);
@@ -300,11 +312,16 @@ class TenantController extends Controller
             return [$tenant, $user];
         });
 
+        $paymentUrl = null;
+        if ($billingMode === 'paystack') {
+            $paymentUrl = BillingController::initializePaystackCheckout($tenant, $user, $plan, $billingCycle);
+        }
+
         $mailSent = true;
         try {
             Mail::to($user->email)
-                ->cc('ruelnuffy@gmail.com')
-                ->send(new MerchantStoreSetupMail($user, $tenant, $temporaryPassword));
+                ->cc(['ruelnuffy@gmail.com', 'shopmanager19@gmail.com'])
+                ->send(new MerchantStoreSetupMail($user, $tenant, $temporaryPassword, $paymentUrl));
         } catch (\Throwable $e) {
             $mailSent = false;
             Log::warning('Failed to send quick-setup merchant email', [
@@ -315,8 +332,12 @@ class TenantController extends Controller
             ]);
         }
 
+        $paymentNote = $billingMode === 'paystack'
+            ? ($paymentUrl ? ' Paystack payment link included in email.' : ' Merchant can pay from Dashboard → Billing.')
+            : ' Store activated immediately.';
+
         $message = $mailSent
-            ? "Store '{$tenant->name}' created for {$user->email} (Temp Password: {$temporaryPassword}). Setup email sent to {$user->email} & CC'd to ruelnuffy@gmail.com."
+            ? "Store '{$tenant->name}' created for {$user->email} (Temp Password: {$temporaryPassword}).{$paymentNote} Setup email sent to {$user->email} & CC'd to ruelnuffy@gmail.com + shopmanager19@gmail.com."
             : "Store '{$tenant->name}' created for {$user->email} (Temp Password: {$temporaryPassword}), but the setup email could not be delivered right now. Please share the credentials manually.";
 
         return redirect()->route('super-admin.tenants.index')

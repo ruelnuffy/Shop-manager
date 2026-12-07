@@ -769,7 +769,7 @@
                             </ul>
                         </div>
 
-                        <a href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe%20to%20the%20Starter%20plan" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm text-center transition">
+                        <a href="{{ route('register', ['plan' => 'starter', 'cycle' => 'monthly']) }}" data-monthly-href="{{ route('register', ['plan' => 'starter', 'cycle' => 'monthly']) }}" data-annual-href="{{ route('register', ['plan' => 'starter', 'cycle' => 'annual']) }}" class="billing-cta w-full py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm text-center transition">
                             Get Started
                         </a>
                     </div>
@@ -818,7 +818,7 @@
                             </ul>
                         </div>
 
-                        <a href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe%20to%20the%20Pro%20plan" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-blue-600/25 active:scale-95">
+                        <a href="{{ route('register', ['plan' => 'pro', 'cycle' => 'monthly']) }}" data-monthly-href="{{ route('register', ['plan' => 'pro', 'cycle' => 'monthly']) }}" data-annual-href="{{ route('register', ['plan' => 'pro', 'cycle' => 'annual']) }}" class="billing-cta w-full py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-blue-600/25 active:scale-95">
                             Get Started &rarr;
                         </a>
                     </div>
@@ -859,7 +859,7 @@
                             </ul>
                         </div>
 
-                        <a href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe%20to%20the%20Multi-Store%20plan" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm text-center transition">
+                        <a href="{{ route('register', ['plan' => 'enterprise', 'cycle' => 'monthly']) }}" data-monthly-href="{{ route('register', ['plan' => 'enterprise', 'cycle' => 'monthly']) }}" data-annual-href="{{ route('register', ['plan' => 'enterprise', 'cycle' => 'annual']) }}" class="billing-cta w-full py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm text-center transition">
                             Get Started
                         </a>
                     </div>
@@ -1386,6 +1386,11 @@
                 var notes = document.querySelectorAll('.billing-note');
                 for (var j = 0; j < notes.length; j++) {
                     notes[j].textContent = isAnnual ? notes[j].getAttribute('data-annual') : notes[j].getAttribute('data-monthly');
+                }
+
+                var ctas = document.querySelectorAll('.billing-cta');
+                for (var k = 0; k < ctas.length; k++) {
+                    ctas[k].setAttribute('href', isAnnual ? ctas[k].getAttribute('data-annual-href') : ctas[k].getAttribute('data-monthly-href'));
                 }
             }
 

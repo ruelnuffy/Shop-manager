@@ -34,13 +34,13 @@
                     Quick Merchant Setup
                 </span>
                 <h2 class="text-sm font-bold text-slate-900">Create a store &amp; send setup email in one step</h2>
-                <p class="text-xs text-slate-500">Enter only the business name and email — we'll create the active store, generate a temporary password, and email the setup guide + social links (CC'd to ruelnuffy@gmail.com).</p>
+                <p class="text-xs text-slate-500">Enter the business name and email — we'll create the store, generate a temporary password, and email the setup guide + Paystack payment link (CC'd to ruelnuffy@gmail.com &amp; shopmanager19@gmail.com).</p>
             </div>
         </div>
 
         <form method="POST" action="{{ route('super-admin.tenants.quick-setup') }}" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-start">
             @csrf
-            <div class="lg:col-span-4">
+            <div class="lg:col-span-3">
                 <label for="quick_business_name" class="block text-[11px] font-semibold text-slate-700 mb-1">Business Name</label>
                 <input
                     id="quick_business_name"
@@ -56,7 +56,7 @@
                 @enderror
             </div>
 
-            <div class="lg:col-span-4">
+            <div class="lg:col-span-3">
                 <label for="quick_email" class="block text-[11px] font-semibold text-slate-700 mb-1">Merchant Email</label>
                 <input
                     id="quick_email"
@@ -82,6 +82,18 @@
                     <option value="starter" {{ old('plan', 'starter') === 'starter' ? 'selected' : '' }}>Starter (₦5k)</option>
                     <option value="pro" {{ old('plan') === 'pro' ? 'selected' : '' }}>Pro (₦10k)</option>
                     <option value="enterprise" {{ old('plan') === 'enterprise' ? 'selected' : '' }}>Multi-Store (₦25k)</option>
+                </select>
+            </div>
+
+            <div class="lg:col-span-2">
+                <label for="quick_billing_mode" class="block text-[11px] font-semibold text-slate-700 mb-1">Activation</label>
+                <select
+                    id="quick_billing_mode"
+                    name="billing_mode"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:border-indigo-500 focus:ring-indigo-500"
+                >
+                    <option value="paystack" {{ old('billing_mode', 'paystack') === 'paystack' ? 'selected' : '' }}>Paystack Payment</option>
+                    <option value="active" {{ old('billing_mode') === 'active' ? 'selected' : '' }}>Free / Already Paid</option>
                 </select>
             </div>
 

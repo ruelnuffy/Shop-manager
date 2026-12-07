@@ -215,6 +215,11 @@ Route::prefix('admin')
         Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/live-data', [Admin\DashboardController::class, 'liveData'])->name('dashboard.live-data');
 
+        // Merchant Subscription & Paystack Billing
+        Route::get('/billing', [Admin\BillingController::class, 'index'])->name('billing.index');
+        Route::post('/billing/checkout', [Admin\BillingController::class, 'checkout'])->name('billing.checkout');
+        Route::get('/billing/callback', [Admin\BillingController::class, 'callback'])->name('billing.callback');
+
         // Products: Index/Catalog viewable by Admin & Staff
         Route::get('/products', [Admin\ProductController::class, 'index'])->name('products.index');
         Route::get('/product-analytics', [Admin\ProductAnalyticsController::class, 'index'])->name('product-analytics.index');

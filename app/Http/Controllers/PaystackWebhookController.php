@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Admin\BillingController;
 use App\Models\Payment;
 use App\Models\SalaryPayment;
 use App\Models\StockMovement;
 use App\Models\Tenant;
+use App\Models\User;
 use App\Models\WalletTransaction;
 use App\Services\CurrentTenant;
 use App\Services\PaystackService;
@@ -39,6 +41,12 @@ class PaystackWebhookController extends Controller
         $reference = $event['data']['reference'] ?? null;
         if (! $reference) {
             return response()->json(['message' => 'Missing payment reference in event data.'], 400);
+        }
+
+        // Handle Platform Merchant Subscription payments & renewals using platform Paystack secret key
+        $platformResponse = $this->handlePlatformSubscriptionWebhook($event, $payload, (string) $signature, (string) $reference);
+        if ($platformResponse !== null) {
+            return $platformResponse;
         }
 
         // Identify the tenant from the payment, wallet, or salary payment reference using withoutGlobalScopes
@@ -215,5 +223,86 @@ class PaystackWebhookController extends Controller
         }
 
         return response()->json(['status' => 'success', 'message' => 'Event acknowledged.']);
+    }
+
+    /**
+     * Handle platform-level merchant subscription payments and recurring renewals.
+     */
+    protected function handlePlatformSubscriptionWebhook(array $event, string $payload, string $signature, string $reference): ?JsonResponse
+    {
+        $data = is_array($event['data'] ?? null) ? $event['data'] : [];
+        $metadata = is_array($data['metadata'] ?? null) ? $data['metadata'] : [];
+        $planCode = data_get($data, 'plan.plan_code') ?? data_get($data, 'plan_object.plan_code');
+
+        $matchedPlan = $this->matchPlatformPlanCode($planCode);
+        $isPlatformSubscription = ($metadata['type'] ?? null) === 'platform_subscription'
+            || str_starts_with($reference, 'SUB-')
+            || $matchedPlan !== null;
+
+        if (! $isPlatformSubscription) {
+            return null;
+        }
+
+        $platformSecret = (string) config('services.paystack.secret_key');
+        $computedSignature = hash_hmac('sha512', $payload, $platformSecret);
+        if (! hash_equals($computedSignature, $signature)) {
+            return response()->json(['message' => 'Invalid signature for platform subscription webhook.'], 401);
+        }
+
+        if (($event['event'] ?? '') !== 'charge.success') {
+            return response()->json(['status' => 'success', 'message' => 'Platform subscription event acknowledged.']);
+        }
+
+        $tenant = null;
+        if (! empty($metadata['tenant_id'])) {
+            $tenant = Tenant::find($metadata['tenant_id']);
+        }
+
+        if (! $tenant && ($customerEmail = data_get($data, 'customer.email'))) {
+            $merchantUser = User::withoutTenancy()
+                ->whereRaw('LOWER(email) = ?', [strtolower((string) $customerEmail)])
+                ->where('role', 'admin')
+                ->whereNotNull('tenant_id')
+                ->latest('id')
+                ->first();
+            if ($merchantUser) {
+                $tenant = Tenant::find($merchantUser->tenant_id);
+            }
+        }
+
+        if (! $tenant) {
+            Log::warning('Platform subscription webhook could not match tenant', ['reference' => $reference]);
+
+            return response()->json(['status' => 'ignored', 'message' => 'Subscription tenant not found.'], 200);
+        }
+
+        $plan = (string) ($metadata['plan'] ?? $matchedPlan['plan'] ?? $tenant->plan ?? 'starter');
+        $cycle = (string) ($metadata['billing_cycle'] ?? $matchedPlan['cycle'] ?? 'monthly');
+
+        BillingController::activateTenantSubscription($tenant, $plan, $cycle, $reference);
+
+        return response()->json(['status' => 'success', 'message' => 'Merchant subscription activated.']);
+    }
+
+    /**
+     * Resolve a Paystack plan code to its local plan key and billing cycle.
+     *
+     * @return array{plan: string, cycle: string}|null
+     */
+    protected function matchPlatformPlanCode(?string $planCode): ?array
+    {
+        if (! $planCode) {
+            return null;
+        }
+
+        foreach (config('services.paystack.plans', []) as $planKey => $planConfig) {
+            foreach (['monthly', 'annual'] as $cycle) {
+                if (data_get($planConfig, "{$cycle}.code") === $planCode) {
+                    return ['plan' => $planKey, 'cycle' => $cycle];
+                }
+            }
+        }
+
+        return null;
     }
 }

@@ -80,6 +80,15 @@
                     Home
                 </a>
 
+                @if(Auth::user()->isAdmin())
+                    <a
+                        href="{{ route('admin.billing.index') }}"
+                        class="px-3 py-1.5 rounded-lg whitespace-nowrap transition {{ request()->routeIs('admin.billing.*') ? 'bg-blue-600 text-white font-bold' : (! $planActive ? 'bg-amber-100 text-amber-900 font-bold hover:bg-amber-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100') }}"
+                    >
+                        Billing
+                    </a>
+                @endif
+
                 @if ($planActive)
                 <a
                     href="{{ route('admin.sales.create') }}"

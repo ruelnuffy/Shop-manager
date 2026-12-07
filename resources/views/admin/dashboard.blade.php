@@ -139,21 +139,29 @@
                 <div class="space-y-1">
                     <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-800">
                         <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                        <span>Plan Pending Activation</span>
+                        <span>Plan Pending Payment</span>
                     </div>
                     <p class="text-sm text-amber-950 font-medium">
-                        All store features are locked until your <strong class="uppercase">{{ $currentTenant->plan ?? 'selected' }}</strong> plan is activated. Message us on WhatsApp to complete billing.
+                        Complete your <strong class="uppercase">{{ $currentTenant->plan ?? 'selected' }}</strong> plan payment via Paystack to unlock your POS, online storefront, products, and reports immediately.
                     </p>
                 </div>
-                <a
-                    href="https://wa.me/2349046686176?text={{ $pendingWhatsappText }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-emerald-600/20 transition shrink-0"
-                >
-                    <span>Message on WhatsApp</span>
-                    <span>&rarr;</span>
-                </a>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                        href="{{ route('admin.billing.index') }}"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-blue-600/20 transition"
+                    >
+                        <span>Pay with Paystack</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a
+                        href="https://wa.me/2349046686176?text={{ $pendingWhatsappText }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-amber-200 font-semibold text-xs transition"
+                    >
+                        <span>Need Help?</span>
+                    </a>
+                </div>
             </div>
         @endif
 
