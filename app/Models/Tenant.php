@@ -310,4 +310,9 @@ class Tenant extends Model
     {
         return $this->hasMany(ShopLocation::class);
     }
+
+    public function subscriptionPayments(): HasMany
+    {
+        return $this->hasMany(SubscriptionPayment::class);
+    }
 }

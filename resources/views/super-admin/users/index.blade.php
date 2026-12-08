@@ -277,10 +277,17 @@
                                                         @foreach($staffList as $stf)
                                                             <div class="flex items-center justify-between gap-2 p-1.5 rounded-lg bg-white border border-slate-100">
                                                                 <span class="font-semibold text-slate-800">{{ $stf->name }} <span class="font-mono text-[10px] text-slate-400">({{ $stf->email }})</span></span>
-                                                                <form method="POST" action="{{ route('super-admin.users.impersonate', $stf) }}" class="inline">
-                                                                    @csrf
-                                                                    <button type="submit" class="text-[10px] font-bold text-emerald-600 hover:text-emerald-800">Till &nearr;</button>
-                                                                </form>
+                                                                <div class="inline-flex items-center gap-2 shrink-0">
+                                                                    <form method="POST" action="{{ route('super-admin.users.impersonate', $stf) }}" class="inline">
+                                                                        @csrf
+                                                                        <button type="submit" class="text-[10px] font-bold text-emerald-600 hover:text-emerald-800 cursor-pointer">Till &nearr;</button>
+                                                                    </form>
+                                                                    <form method="POST" action="{{ route('super-admin.users.destroy', $stf) }}" class="inline" onsubmit="return confirm('Delete user {{ addslashes($stf->name) }} ({{ addslashes($stf->email) }}) permanently?');">
+                                                                        @csrf
+                                                                        @method('DELETE')
+                                                                        <button type="submit" class="text-[10px] font-bold text-rose-600 hover:text-rose-800 cursor-pointer">Delete</button>
+                                                                    </form>
+                                                                </div>
                                                             </div>
                                                         @endforeach
                                                     </div>
@@ -294,9 +301,13 @@
                                                     </div>
                                                     <div class="space-y-1 max-h-32 overflow-y-auto">
                                                         @foreach($customerList->take(6) as $cst)
-                                                            <div class="flex items-center justify-between text-slate-600 p-1 bg-white rounded">
-                                                                <span>{{ $cst->name }}</span>
-                                                                <span class="text-slate-400 font-mono text-[10px]">{{ $cst->email }}</span>
+                                                            <div class="flex items-center justify-between gap-2 text-slate-600 p-1 bg-white rounded">
+                                                                <span>{{ $cst->name }} <span class="text-slate-400 font-mono text-[10px]">({{ $cst->email }})</span></span>
+                                                                <form method="POST" action="{{ route('super-admin.users.destroy', $cst) }}" class="inline shrink-0" onsubmit="return confirm('Delete user {{ addslashes($cst->name) }} ({{ addslashes($cst->email) }}) permanently?');">
+                                                                    @csrf
+                                                                    @method('DELETE')
+                                                                    <button type="submit" class="text-[10px] font-bold text-rose-600 hover:text-rose-800 cursor-pointer">Delete</button>
+                                                                </form>
                                                             </div>
                                                         @endforeach
                                                         @if($customerList->count() > 6)
@@ -432,6 +443,18 @@
                                                 title="Direct login as {{ $user->name }}"
                                             >
                                                 <span>Login &nearr;</span>
+                                            </button>
+                                        </form>
+
+                                        <form method="POST" action="{{ route('super-admin.users.destroy', $user) }}" class="inline" onsubmit="return confirm('Delete user {{ addslashes($user->name) }} ({{ addslashes($user->email) }}) permanently?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button
+                                                type="submit"
+                                                class="px-2.5 py-1.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-semibold transition cursor-pointer"
+                                                title="Delete User"
+                                            >
+                                                Delete
                                             </button>
                                         </form>
                                     @else

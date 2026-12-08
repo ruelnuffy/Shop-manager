@@ -99,5 +99,56 @@ class UserManagementTest extends TestCase
                 'password_confirmation' => 'new-secret-123',
             ])
             ->assertForbidden();
+
+        $this->actingAs($storeAdmin)
+            ->delete(route('super-admin.users.destroy', $otherUser))
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('users', ['id' => $otherUser->id]);
+    }
+
+    public function test_super_admin_can_delete_a_user(): void
+    {
+        $superAdmin = User::factory()->create([
+            'role' => 'super_admin',
+            'tenant_id' => null,
+        ]);
+
+        $tenant = Tenant::create([
+            'name' => 'Delete Test Store',
+            'slug' => 'delete-test-store',
+            'subdomain' => 'delete-test-store',
+            'plan' => 'starter',
+            'status' => 'active',
+        ]);
+
+        $merchant = User::factory()->create([
+            'tenant_id' => $tenant->id,
+            'name' => 'Removable User',
+            'email' => 'remove@example.com',
+            'role' => 'admin',
+        ]);
+
+        $this->actingAs($superAdmin)
+            ->delete(route('super-admin.users.destroy', $merchant))
+            ->assertRedirect()
+            ->assertSessionHas('status');
+
+        $this->assertDatabaseMissing('users', ['id' => $merchant->id]);
+    }
+
+    public function test_super_admin_cannot_delete_their_own_account(): void
+    {
+        $superAdmin = User::factory()->create([
+            'role' => 'super_admin',
+            'tenant_id' => null,
+        ]);
+
+        $this->actingAs($superAdmin)
+            ->delete(route('super-admin.users.destroy', $superAdmin))
+            ->assertRedirect()
+            ->assertSessionHasErrors('user');
+
+        $this->assertDatabaseHas('users', ['id' => $superAdmin->id]);
     }
 }

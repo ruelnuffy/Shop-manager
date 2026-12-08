@@ -311,6 +311,12 @@ Route::prefix('super-admin')
         Route::put('/users/{user}', [SuperAdmin\UserController::class, 'update'])->name('users.update');
         Route::post('/users/{user}/reset-password', [SuperAdmin\UserController::class, 'resetPassword'])->name('users.reset-password');
         Route::post('/users/{user}/impersonate', [SuperAdmin\UserController::class, 'impersonate'])->name('users.impersonate');
+        Route::delete('/users/{user}', [SuperAdmin\UserController::class, 'destroy'])->name('users.destroy');
+
+        // Paid Subscribers & Service Payments (Paystack & WhatsApp)
+        Route::get('/payments', [SuperAdmin\SubscriptionPaymentController::class, 'index'])->name('payments.index');
+        Route::post('/payments', [SuperAdmin\SubscriptionPaymentController::class, 'store'])->name('payments.store');
+        Route::delete('/payments/{payment}', [SuperAdmin\SubscriptionPaymentController::class, 'destroy'])->name('payments.destroy');
 
         Route::get('/export-report', [SuperAdmin\DashboardController::class, 'exportAuditReport'])->name('export-report');
         Route::get('/visitors', [SuperAdmin\VisitorController::class, 'index'])->name('visitors.index');

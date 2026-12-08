@@ -218,4 +218,25 @@ class UserController extends Controller
 
         return back()->with('status', "Password reset successfully for {$targetUser->email}.");
     }
+
+    /**
+     * Permanently delete a platform user (Super Admin only).
+     */
+    public function destroy(int|string $user): RedirectResponse
+    {
+        $targetUser = User::withoutTenancy()->findOrFail($user);
+
+        if ($targetUser->id === Auth::id()) {
+            return back()->withErrors([
+                'user' => 'You cannot delete your own account.',
+            ]);
+        }
+
+        $userName = $targetUser->name;
+        $userEmail = $targetUser->email;
+
+        $targetUser->delete();
+
+        return back()->with('status', "User '{$userName}' ({$userEmail}) has been deleted.");
+    }
 }

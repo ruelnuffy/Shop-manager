@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\SubscriptionPayment;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Services\CurrentTenant;
@@ -209,5 +210,30 @@ class BillingController extends Controller
             'subscription_expires_at' => $newExpiry,
             'settings' => $settings,
         ]);
+
+        $planAmountKobo = (int) config("services.paystack.plans.{$plan}.{$cycle}.amount", 0);
+        $owner = User::withoutTenancy()
+            ->where('tenant_id', $tenant->id)
+            ->where('role', 'admin')
+            ->oldest()
+            ->first();
+
+        SubscriptionPayment::firstOrCreate(
+            ['reference' => $reference],
+            [
+                'tenant_id' => $tenant->id,
+                'user_id' => $owner?->id,
+                'recorded_by' => null,
+                'payer_name' => $owner?->name ?? $tenant->name,
+                'payer_email' => $owner?->email,
+                'payer_phone' => $owner?->phone,
+                'plan' => $plan,
+                'billing_cycle' => $cycle,
+                'amount' => $planAmountKobo > 0 ? ($planAmountKobo / 100) : 0,
+                'payment_channel' => 'paystack',
+                'paid_at' => now(),
+                'notes' => 'Auto-recorded from Paystack checkout',
+            ]
+        );
     }
 }
