@@ -1,10 +1,15 @@
 <x-super-admin-layout title="WhatsApp Scripts">
-    <div
-        x-data="{
-            templates: @js($initialTemplates),
-            leads: @js($initialLeads),
-            defaultLink: @js($defaultLink),
-            csrfToken: '{{ csrf_token() }}',
+    <script>
+        window.shopManagerScriptsPage = function (config) {
+            return {
+                templates: config.templates,
+                leads: config.leads,
+                defaultLink: config.defaultLink,
+                csrfToken: config.csrfToken,
+                storeUrl: config.storeUrl,
+                reorderUrl: config.reorderUrl,
+                quickSaveLeadUrl: config.quickSaveLeadUrl,
+                placeholders: config.placeholders,
 
             searchQuery: '',
             sendMode: 'lead',
@@ -33,7 +38,6 @@
             draggingId: null,
             dragOverId: null,
             toast: '',
-            placeholders: @js(['{{name}}', '{{business}}', '{{tool}}', '{{pain}}', '{{price}}', '{{link}}']),
 
             showToast(msg) {
                 this.toast = msg;
@@ -199,7 +203,7 @@
                 if (!this.manualPhone.trim() || this.savingLead) return;
                 this.savingLead = true;
                 try {
-                    const res = await fetch('{{ route('super-admin.scripts.quick-save-lead') }}', {
+                    const res = await fetch(this.quickSaveLeadUrl, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -284,7 +288,7 @@
                 if (!this.newTitle.trim() || !this.newBody.trim() || this.creatingScript) return;
                 this.creatingScript = true;
                 try {
-                    const res = await fetch('{{ route('super-admin.scripts.store') }}', {
+                    const res = await fetch(this.storeUrl, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -401,7 +405,7 @@
                     t.sort_order = idx + 1;
                 });
 
-                await fetch('{{ route('super-admin.scripts.reorder') }}', {
+                await fetch(this.reorderUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -412,7 +416,21 @@
                 });
                 this.showToast('Order updated');
             }
-        }"
+            };
+        };
+    </script>
+
+    <div
+        x-data="window.shopManagerScriptsPage(@js([
+            'templates' => $initialTemplates,
+            'leads' => $initialLeads,
+            'defaultLink' => $defaultLink,
+            'csrfToken' => csrf_token(),
+            'storeUrl' => route('super-admin.scripts.store'),
+            'reorderUrl' => route('super-admin.scripts.reorder'),
+            'quickSaveLeadUrl' => route('super-admin.scripts.quick-save-lead'),
+            'placeholders' => ['{{name}}', '{{business}}', '{{tool}}', '{{pain}}', '{{price}}', '{{link}}'],
+        ]))"
         class="space-y-5 pb-20 lg:pb-6"
     >
         <!-- Toast Notification -->
