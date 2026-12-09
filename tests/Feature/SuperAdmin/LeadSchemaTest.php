@@ -98,7 +98,7 @@ class LeadSchemaTest extends TestCase
             'renewal',
         ], $templates->pluck('step_key')->all());
 
-        $this->assertStringContainsString('Hey {{name}}, hwfa', $templates->first()->body);
+        $this->assertStringContainsString('Hey {{name}}, how are you doing?', $templates->first()->body);
         $this->assertStringContainsString('{{link}}', $templates->firstWhere('step_key', 'offer_has_tool')->body);
     }
 }
