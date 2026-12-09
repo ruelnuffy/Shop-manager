@@ -24,6 +24,7 @@
 
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="{{ $resolvedFavicon }}">
+        @include('partials.pwa-head', ['pwaTheme' => $primaryColor, 'pwaTitle' => $pageBrandTitle])
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -74,5 +75,6 @@
         </div>
 
         @include('partials.whatsapp-share-script')
+        @include('partials.pwa-scripts')
     </body>
 </html>

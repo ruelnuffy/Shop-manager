@@ -63,6 +63,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             StoreDataSeeder::class,
             TestStoreDataSeeder::class,
+            LeadTemplateSeeder::class,
         ]);
     }
 }

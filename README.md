@@ -182,3 +182,33 @@ php artisan ocr:migrate-ledgers-to-private --dry-run
 php artisan ocr:migrate-ledgers-to-private
 ```
 This command copies public ledger images to private tenant paths, verifies integrity, updates database records, and safely removes public copies. It is idempotent and can be safely re-run.
+
+---
+
+## WhatsApp Leads CRM (Super Admin Only)
+
+A lightweight, mobile-friendly CRM inside the Super Admin area (`/super-admin/leads`) for tracking manual WhatsApp outreach to shop owners. All data is stored in standalone tables (`leads`, `lead_activities`, `lead_templates`) isolated from tenant/shop data and strictly gated by the `super_admin` middleware.
+
+### Features
+- **Leads List & Due Today**: Filter by stage, search by name/phone/business, and switch to the **Due Today** tab (`next_follow_up_at <= now()`, overdue leads highlighted in red).
+- **Pipeline (Kanban)**: Drag cards across stages (or use the quick stage selector on mobile) at `/super-admin/leads/pipeline`.
+- **Automatic Stage Rules & Activity Log**:
+  - Moving a lead to `contacted` or `offer_sent` with no follow-up date automatically sets `next_follow_up_at` to `+2 days`.
+  - Moving a lead to `paid` prompts for `amount_paid`, logs a `payment` activity, and schedules a renewal reminder 7 days before the 2-month mark.
+  - Every stage change, copied script message, manual note, and payment update is logged in `lead_activities`.
+  - Deleting a lead permanently removes the lead and all its activity records.
+- **Manual WhatsApp Scripts**: One-tap **Copy** (logs `message_copied`) and **Open WhatsApp** (`https://wa.me/234...?text=...`) with automatic Nigerian number normalization (`0803...` → `234803...`). No automated or bulk sending.
+- **Dashboard Metrics Card**: Displays contacted, replied, paid, step conversion rates, total revenue, and stage counts with date range filtering on both `/super-admin` and `/super-admin/leads`.
+
+### Seeding & Adding Script Templates
+To seed the default 12-step WhatsApp sales script (safe to re-run):
+```bash
+php artisan migrate
+php artisan db:seed --class=LeadTemplateSeeder
+```
+
+To **add, edit, or reorder a template** from the UI:
+1. Open **Super Admin → Leads CRM → Script Templates** (`/super-admin/lead-templates`).
+2. Click **+ Add Template**, enter a title, optional `step_key` (e.g. `follow_up_custom`), and message body, then click **Save Template**.
+3. Use any of these placeholders in the message body: `{{name}}`, `{{business}}`, `{{tool}}`, `{{pain}}`, `{{price}}`, `{{link}}` (defaults to `https://shopmanager.name.ng/`). Any empty field leaves its placeholder visible so you notice and fill it in before sending.
+4. Use the **↑ / ↓** buttons to reorder steps or uncheck **Active** to hide a template without deleting it.

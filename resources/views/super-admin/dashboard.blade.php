@@ -130,6 +130,14 @@
         </a>
     </div>
 
+    <!-- WhatsApp Outreach Leads CRM Card -->
+    @include('super-admin.leads._dashboard-card', [
+        'metrics' => $leadMetrics,
+        'filterRoute' => route('super-admin.dashboard'),
+        'dateFromInput' => $dateFromInput,
+        'dateToInput' => $dateToInput,
+    ])
+
     <!-- Charts Row -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Sales Velocity -->

@@ -14,7 +14,7 @@
 
     <title>{{ $storeName }} &bull; {{ $platformName }} Console</title>
     <link rel="icon" type="image/png" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
-    <link rel="apple-touch-icon" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
+    @include('partials.pwa-head', ['pwaTitle' => $storeName])
 
     <!-- Modern Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -597,5 +597,6 @@
         })();
     </script>
 
+    @include('partials.pwa-scripts')
 </body>
 </html>

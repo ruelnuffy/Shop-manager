@@ -8,6 +8,7 @@
         <link rel="canonical" href="{{ route('legal.terms') }}">
         <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
         <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=3">
+        @include('partials.pwa-head')
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
@@ -135,5 +136,6 @@
                 </div>
             </div>
         </footer>
+        @include('partials.pwa-scripts')
     </body>
 </html>

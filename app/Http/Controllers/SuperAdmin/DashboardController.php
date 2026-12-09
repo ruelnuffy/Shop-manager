@@ -10,6 +10,7 @@ use App\Models\SalaryPayment;
 use App\Models\SiteVisit;
 use App\Models\Staff;
 use App\Models\Tenant;
+use App\Services\LeadService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -171,6 +172,14 @@ class DashboardController extends Controller
         $platformSiteVisits = SiteVisit::whereNull('tenant_id')->count();
         $recentVisits = SiteVisit::with('tenant')->latest()->take(10)->get();
 
+        // WhatsApp Outreach Leads CRM Metrics
+        $dateFromInput = $request->input('date_from');
+        $dateToInput = $request->input('date_to');
+        $leadMetrics = app(LeadService::class)->getDashboardMetrics(
+            filled($dateFromInput) ? Carbon::parse($dateFromInput) : null,
+            filled($dateToInput) ? Carbon::parse($dateToInput) : null
+        );
+
         return view('super-admin.dashboard', compact(
             'tenantsCount',
             'activeTenantsCount',
@@ -197,7 +206,10 @@ class DashboardController extends Controller
             'uniqueSiteVisitors',
             'todaySiteVisits',
             'platformSiteVisits',
-            'recentVisits'
+            'recentVisits',
+            'leadMetrics',
+            'dateFromInput',
+            'dateToInput'
         ));
     }
 

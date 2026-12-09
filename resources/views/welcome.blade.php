@@ -54,7 +54,7 @@
         <meta name="twitter:description" content="{{ $storeSeoDesc }}">
         <meta name="twitter:image" content="{{ $resolvedLogo }}">
         <link rel="icon" type="image/png" href="{{ $logoUrl ? $resolvedLogo : asset('images/shopmanager-icon.png').'?v=3' }}">
-        <link rel="apple-touch-icon" href="{{ $logoUrl ? $resolvedLogo : asset('images/shopmanager-icon.png').'?v=3' }}">
+        @include('partials.pwa-head', ['pwaTheme' => $primaryColor, 'pwaTitle' => $brandName])
 
         <!-- Google Fonts: Plus Jakarta Sans & Poppins (Sans-serif) -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -719,5 +719,6 @@
         </footer>
 
         @include('partials.whatsapp-share-script')
+        @include('partials.pwa-scripts')
     </body>
 </html>

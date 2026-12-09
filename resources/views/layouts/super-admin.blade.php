@@ -7,7 +7,7 @@
 
     <title>{{ $title ?? 'Super Admin Cockpit' }} &bull; {{ config('app.platform_name', 'ShopManager') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
-    <link rel="apple-touch-icon" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
+    @include('partials.pwa-head')
 
     <!-- Proper Compiled Tailwind CSS & JS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -119,6 +119,26 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                     <span>Paid Subscribers</span>
+                </a>
+
+                @php
+                    $navDueLeadsCount = \App\Models\Lead::dueToday()->count();
+                @endphp
+                <a
+                    href="{{ route('super-admin.leads.index') }}"
+                    class="flex items-center justify-between px-3 py-2.5 rounded-lg transition {{ request()->routeIs('super-admin.leads.*') || request()->routeIs('super-admin.lead-templates.*') ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                >
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                        </svg>
+                        <span>Leads CRM</span>
+                    </div>
+                    @if ($navDueLeadsCount > 0)
+                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold {{ request()->routeIs('super-admin.leads.*') || request()->routeIs('super-admin.lead-templates.*') ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-700' }}">
+                            {{ $navDueLeadsCount }}
+                        </span>
+                    @endif
                 </a>
 
                 <a
@@ -233,6 +253,15 @@
             <a href="{{ route('super-admin.users.index') }}" class="block p-2 rounded text-slate-800 hover:bg-slate-100">Platform Users</a>
             <a href="{{ route('super-admin.tenants.index') }}" class="block p-2 rounded text-slate-800 hover:bg-slate-100">Stores &amp; Plans</a>
             <a href="{{ route('super-admin.payments.index') }}" class="block p-2 rounded text-slate-800 hover:bg-slate-100">Paid Subscribers</a>
+            <a href="{{ route('super-admin.leads.index') }}" class="flex items-center justify-between p-2 rounded text-slate-800 hover:bg-slate-100">
+                <span>Leads CRM</span>
+                @if ($navDueLeadsCount > 0)
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">{{ $navDueLeadsCount }} due</span>
+                @endif
+            </a>
+            <a href="{{ route('super-admin.leads.index', ['tab' => 'due_today']) }}" class="block p-2 pl-5 rounded text-rose-700 hover:bg-rose-50">&bull; Due Today</a>
+            <a href="{{ route('super-admin.leads.pipeline') }}" class="block p-2 pl-5 rounded text-slate-600 hover:bg-slate-100">&bull; Pipeline (Kanban)</a>
+            <a href="{{ route('super-admin.lead-templates.index') }}" class="block p-2 pl-5 rounded text-slate-600 hover:bg-slate-100">&bull; Script Templates</a>
             <a href="{{ route('super-admin.visitors.index') }}" class="block p-2 rounded text-slate-800 hover:bg-slate-100">Site Visitors</a>
             <a href="{{ route('super-admin.tenants.create') }}" class="block p-2 rounded text-indigo-600 hover:bg-indigo-50">+ Provision Store</a>
             <a href="{{ route('super-admin.export-report') }}" class="block p-2 rounded text-slate-800 hover:bg-slate-100">Export CSV</a>
@@ -262,5 +291,6 @@
             {{ $slot }}
         </main>
     </div>
+    @include('partials.pwa-scripts')
 </body>
 </html>

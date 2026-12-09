@@ -7,6 +7,8 @@
 
     <title>Stores Registered on {{ config('app.platform_name', 'ShopManager') }} &bull; Retail &amp; Boutique Directory</title>
     <meta name="description" content="Explore registered fashion boutiques, retail merchants, and storefronts operating on ShopManager.">
+    <link rel="icon" type="image/png" href="{{ asset('images/shopmanager-icon.png') }}?v=3">
+    @include('partials.pwa-head')
 
     <!-- Modern Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -245,5 +247,6 @@
         </div>
     </footer>
 
+    @include('partials.pwa-scripts')
 </body>
 </html>

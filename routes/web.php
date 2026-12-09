@@ -5,12 +5,15 @@ use App\Http\Controllers\CpanelDeployController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\PaystackWebhookController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PwaController;
 use App\Http\Controllers\Store;
 use App\Http\Controllers\StoreDirectoryController;
 use App\Http\Controllers\SuperAdmin;
 use App\Http\Controllers\WalletController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\EnsureUserIsAdminOrStaff;
+use App\Http\Middleware\ResolveTenant;
+use App\Http\Middleware\TrackSiteVisit;
 use App\Models\Product;
 use App\Models\ShopLocation;
 use App\Models\Tenant;
@@ -47,6 +50,14 @@ Route::get('/stores', [StoreDirectoryController::class, 'index'])->name('stores.
 // Legal Pages
 Route::view('/terms', 'platform.terms')->name('legal.terms');
 Route::view('/privacy', 'platform.privacy')->name('legal.privacy');
+
+// Progressive Web App (Manifest & Offline Fallback)
+Route::get('/manifest.webmanifest', [PwaController::class, 'manifest'])
+    ->withoutMiddleware([ResolveTenant::class, TrackSiteVisit::class])
+    ->name('pwa.manifest');
+Route::get('/offline', [PwaController::class, 'offline'])
+    ->withoutMiddleware([ResolveTenant::class, TrackSiteVisit::class])
+    ->name('pwa.offline');
 
 // Dynamic XML Sitemap for SEO
 Route::get('/sitemap.xml', function () {
@@ -317,6 +328,24 @@ Route::prefix('super-admin')
         Route::get('/payments', [SuperAdmin\SubscriptionPaymentController::class, 'index'])->name('payments.index');
         Route::post('/payments', [SuperAdmin\SubscriptionPaymentController::class, 'store'])->name('payments.store');
         Route::delete('/payments/{payment}', [SuperAdmin\SubscriptionPaymentController::class, 'destroy'])->name('payments.destroy');
+
+        // WhatsApp Outreach Leads CRM (Super Admin Only)
+        Route::get('/leads', [SuperAdmin\LeadController::class, 'index'])->name('leads.index');
+        Route::get('/leads/pipeline', [SuperAdmin\LeadController::class, 'pipeline'])->name('leads.pipeline');
+        Route::post('/leads', [SuperAdmin\LeadController::class, 'store'])->name('leads.store');
+        Route::get('/leads/{lead}', [SuperAdmin\LeadController::class, 'show'])->name('leads.show');
+        Route::put('/leads/{lead}', [SuperAdmin\LeadController::class, 'update'])->name('leads.update');
+        Route::patch('/leads/{lead}/stage', [SuperAdmin\LeadController::class, 'updateStage'])->name('leads.stage');
+        Route::patch('/leads/{lead}/follow-up', [SuperAdmin\LeadController::class, 'setFollowUp'])->name('leads.follow-up');
+        Route::post('/leads/{lead}/notes', [SuperAdmin\LeadController::class, 'storeNote'])->name('leads.notes.store');
+        Route::post('/leads/{lead}/copy-template', [SuperAdmin\LeadController::class, 'logCopy'])->name('leads.copy-template');
+        Route::delete('/leads/{lead}', [SuperAdmin\LeadController::class, 'destroy'])->name('leads.destroy');
+
+        Route::get('/lead-templates', [SuperAdmin\LeadTemplateController::class, 'index'])->name('lead-templates.index');
+        Route::post('/lead-templates', [SuperAdmin\LeadTemplateController::class, 'store'])->name('lead-templates.store');
+        Route::post('/lead-templates/reorder', [SuperAdmin\LeadTemplateController::class, 'reorder'])->name('lead-templates.reorder');
+        Route::put('/lead-templates/{leadTemplate}', [SuperAdmin\LeadTemplateController::class, 'update'])->name('lead-templates.update');
+        Route::delete('/lead-templates/{leadTemplate}', [SuperAdmin\LeadTemplateController::class, 'destroy'])->name('lead-templates.destroy');
 
         Route::get('/export-report', [SuperAdmin\DashboardController::class, 'exportAuditReport'])->name('export-report');
         Route::get('/visitors', [SuperAdmin\VisitorController::class, 'index'])->name('visitors.index');

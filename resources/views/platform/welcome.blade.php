@@ -43,7 +43,6 @@
         <meta name="description" content="{{ $seoDescription }}">
         <meta name="keywords" content="ShopManager, retail POS Nigeria, online storefront Nigeria, boutique inventory management, WhatsApp receipts, multi-store POS, fashion retail software">
         <meta name="robots" content="index, follow">
-        <meta name="theme-color" content="#1d4ed8">
         <link rel="canonical" href="{{ $seoUrl }}">
 
         <!-- Open Graph / WhatsApp / Facebook -->
@@ -64,7 +63,7 @@
         <meta name="twitter:image" content="{{ $seoLogo }}">
 
         <link rel="icon" type="image/png" href="{{ $seoIcon }}">
-        <link rel="apple-touch-icon" href="{{ $seoIcon }}">
+        @include('partials.pwa-head')
 
         <script type="application/ld+json">{!! json_encode($seoOrgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
         <script type="application/ld+json">{!! json_encode($seoAppSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
@@ -1495,5 +1494,6 @@
             <div id="google_translate_element"></div>
         </div>
         <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+        @include('partials.pwa-scripts')
     </body>
 </html>

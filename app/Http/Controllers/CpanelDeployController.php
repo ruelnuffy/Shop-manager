@@ -82,6 +82,11 @@ class CpanelDeployController extends Controller
                     $output = Artisan::output();
                     break;
 
+                case 'seed_lead_templates':
+                    Artisan::call('db:seed', ['--class' => 'LeadTemplateSeeder', '--force' => true]);
+                    $output = Artisan::output();
+                    break;
+
                 case 'seed_decency_products':
                     $tenantId = 4;
                     $now = now();
@@ -145,6 +150,104 @@ class CpanelDeployController extends Controller
                                 'created_at' => $now,
                                 'updated_at' => $now,
                             ]);
+
+                            $created[] = $item['name'];
+                        }
+                    }
+
+                    $output = json_encode(['created_products' => $created, 'count' => count($created)], JSON_PRETTY_PRINT);
+                    break;
+
+                case 'seed_ak_fashion_products':
+                    $tenantId = 8;
+                    $now = now();
+                    $items = [
+                        [
+                            'name' => 'Olive Green Lace-Up Senator Set',
+                            'category' => 'Senator & Native Wear',
+                            'price' => 23000,
+                            'color' => 'Olive Green',
+                            'image' => '/storage/tenants/8/products/olive-laceup-senator-set.jpg',
+                            'video_url' => '/storage/tenants/8/products/olive-laceup-senator-set.mp4',
+                            'description' => 'Tailored olive green two-piece senator set featuring 3/4 sleeves, front eyelet lace-up detailing, side-slit tailored trousers, and a matching cap.',
+                        ],
+                        [
+                            'name' => 'Ice Blue Collared Two-Piece Co-ord Set',
+                            'category' => 'Two-Piece Sets',
+                            'price' => 18000,
+                            'color' => 'Ice Blue',
+                            'image' => '/storage/tenants/8/products/ice-blue-collared-coord-set.jpg',
+                            'video_url' => '/storage/tenants/8/products/ice-blue-collared-coord-set.mp4',
+                            'description' => 'Clean ice blue short-sleeve polo-collar top paired with relaxed drawstring trousers finished with subtle side ankle slits.',
+                        ],
+                        [
+                            'name' => 'White & Black Color-Block Half-Zip Set',
+                            'category' => 'Two-Piece Sets',
+                            'price' => 18000,
+                            'color' => 'White & Black',
+                            'image' => '/storage/tenants/8/products/white-black-halfzip-coord-set.jpg',
+                            'video_url' => '/storage/tenants/8/products/white-black-halfzip-coord-set.mp4',
+                            'description' => 'Sharp white and black color-block short-sleeve two-piece set with a gold front half-zipper and matching black side-stripe trousers.',
+                        ],
+                        [
+                            'name' => 'Dusty Rose Shoulder-Stripe Two-Piece Set',
+                            'category' => 'Two-Piece Sets',
+                            'price' => 19000,
+                            'color' => 'Dusty Rose',
+                            'image' => '/storage/tenants/8/products/dusty-rose-shoulder-stripe-coord-set.jpg',
+                            'video_url' => null,
+                            'description' => 'Relaxed dusty rose collared short-sleeve two-piece co-ord set detailed with contrast black corded shoulder stripes and matching drawstring trousers.',
+                        ],
+                    ];
+
+                    $created = [];
+                    foreach ($items as $item) {
+                        $catSlug = Str::slug($item['category']).'-'.$tenantId;
+                        $catId = DB::table('categories')->where('tenant_id', $tenantId)->where('slug', $catSlug)->value('id');
+                        if (! $catId) {
+                            $catId = DB::table('categories')->insertGetId([
+                                'tenant_id' => $tenantId,
+                                'name' => $item['category'],
+                                'slug' => $catSlug,
+                                'description' => $item['category'].' collection',
+                                'is_active' => true,
+                                'created_at' => $now,
+                                'updated_at' => $now,
+                            ]);
+                        }
+
+                        $prodSlug = Str::slug($item['name']).'-'.$tenantId;
+                        $existing = DB::table('products')->where('tenant_id', $tenantId)->where('slug', $prodSlug)->first();
+                        if (! $existing) {
+                            $productId = DB::table('products')->insertGetId([
+                                'tenant_id' => $tenantId,
+                                'category_id' => $catId,
+                                'name' => $item['name'],
+                                'slug' => $prodSlug,
+                                'description' => $item['description'],
+                                'base_price' => $item['price'],
+                                'featured_image' => $item['image'],
+                                'video_url' => $item['video_url'],
+                                'status' => 'active',
+                                'is_featured' => true,
+                                'created_at' => $now,
+                                'updated_at' => $now,
+                            ]);
+
+                            foreach (['M', 'L', 'XL', 'XXL'] as $size) {
+                                DB::table('product_variants')->insert([
+                                    'tenant_id' => $tenantId,
+                                    'product_id' => $productId,
+                                    'sku' => strtoupper(Str::slug($item['name'], '')).'-'.$size.'-'.$tenantId,
+                                    'size' => $size,
+                                    'color' => $item['color'],
+                                    'price_override' => $item['price'],
+                                    'stock_quantity' => 5,
+                                    'is_active' => true,
+                                    'created_at' => $now,
+                                    'updated_at' => $now,
+                                ]);
+                            }
 
                             $created[] = $item['name'];
                         }
