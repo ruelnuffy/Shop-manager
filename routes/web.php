@@ -347,6 +347,18 @@ Route::prefix('super-admin')
         Route::put('/lead-templates/{leadTemplate}', [SuperAdmin\LeadTemplateController::class, 'update'])->name('lead-templates.update');
         Route::delete('/lead-templates/{leadTemplate}', [SuperAdmin\LeadTemplateController::class, 'destroy'])->name('lead-templates.destroy');
 
+        // Standalone WhatsApp Scripts Library (Super Admin Only)
+        Route::get('/scripts', [SuperAdmin\ScriptController::class, 'index'])->name('scripts.index');
+        Route::post('/scripts', [SuperAdmin\ScriptController::class, 'store'])->name('scripts.store');
+        Route::post('/scripts/reorder', [SuperAdmin\ScriptController::class, 'reorder'])->name('scripts.reorder');
+        Route::post('/scripts/quick-save-lead', [SuperAdmin\ScriptController::class, 'quickSaveLead'])->name('scripts.quick-save-lead');
+        Route::put('/scripts/{leadTemplate}', [SuperAdmin\ScriptController::class, 'update'])->name('scripts.update');
+        Route::delete('/scripts/{leadTemplate}', [SuperAdmin\ScriptController::class, 'destroy'])->name('scripts.destroy');
+        Route::post('/scripts/{leadTemplate}/duplicate', [SuperAdmin\ScriptController::class, 'duplicate'])->name('scripts.duplicate');
+        Route::post('/scripts/{leadTemplate}/favorite', [SuperAdmin\ScriptController::class, 'toggleFavorite'])->name('scripts.favorite');
+        Route::post('/scripts/{leadTemplate}/restore/{version}', [SuperAdmin\ScriptController::class, 'restoreVersion'])->name('scripts.restore');
+        Route::post('/scripts/{leadTemplate}/track-usage', [SuperAdmin\ScriptController::class, 'trackUsage'])->name('scripts.track-usage');
+
         Route::get('/export-report', [SuperAdmin\DashboardController::class, 'exportAuditReport'])->name('export-report');
         Route::get('/visitors', [SuperAdmin\VisitorController::class, 'index'])->name('visitors.index');
         Route::post('/clear-cache', [SuperAdmin\DashboardController::class, 'clearCache'])->name('clear-cache');

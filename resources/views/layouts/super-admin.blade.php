@@ -142,6 +142,16 @@
                 </a>
 
                 <a
+                    href="{{ route('super-admin.scripts.index') }}"
+                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('super-admin.scripts.*') ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                >
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>Scripts</span>
+                </a>
+
+                <a
                     href="{{ route('super-admin.visitors.index') }}"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('super-admin.visitors.*') ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
                 >
@@ -261,7 +271,7 @@
             </a>
             <a href="{{ route('super-admin.leads.index', ['tab' => 'due_today']) }}" class="block p-2 pl-5 rounded text-rose-700 hover:bg-rose-50">&bull; Due Today</a>
             <a href="{{ route('super-admin.leads.pipeline') }}" class="block p-2 pl-5 rounded text-slate-600 hover:bg-slate-100">&bull; Pipeline (Kanban)</a>
-            <a href="{{ route('super-admin.lead-templates.index') }}" class="block p-2 pl-5 rounded text-slate-600 hover:bg-slate-100">&bull; Script Templates</a>
+            <a href="{{ route('super-admin.scripts.index') }}" class="block p-2 rounded font-semibold text-indigo-700 hover:bg-indigo-50">Scripts</a>
             <a href="{{ route('super-admin.visitors.index') }}" class="block p-2 rounded text-slate-800 hover:bg-slate-100">Site Visitors</a>
             <a href="{{ route('super-admin.tenants.create') }}" class="block p-2 rounded text-indigo-600 hover:bg-indigo-50">+ Provision Store</a>
             <a href="{{ route('super-admin.export-report') }}" class="block p-2 rounded text-slate-800 hover:bg-slate-100">Export CSV</a>
@@ -272,7 +282,7 @@
         </div>
 
         <!-- Main Body (Full Width with generous padding) -->
-        <main class="flex-1 p-6 sm:p-8 lg:p-10 space-y-6 w-full">
+        <main class="flex-1 p-4 sm:p-8 lg:p-10 pb-24 lg:pb-10 space-y-6 w-full">
             @if (session('status'))
                 <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center justify-between">
                     <span>{{ session('status') }}</span>
@@ -290,6 +300,52 @@
 
             {{ $slot }}
         </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-4 text-[11px] font-medium">
+            <a
+                href="{{ route('super-admin.dashboard') }}"
+                class="flex flex-col items-center justify-center py-2.5 gap-0.5 {{ request()->routeIs('super-admin.dashboard') ? 'text-indigo-600 font-semibold' : 'text-slate-500' }}"
+            >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+                <span>Overview</span>
+            </a>
+
+            <a
+                href="{{ route('super-admin.leads.index') }}"
+                class="relative flex flex-col items-center justify-center py-2.5 gap-0.5 {{ request()->routeIs('super-admin.leads.*') ? 'text-indigo-600 font-semibold' : 'text-slate-500' }}"
+            >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+                <span>Leads</span>
+                @if ($navDueLeadsCount > 0)
+                    <span class="absolute top-1.5 right-4 px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-rose-600 text-white">{{ $navDueLeadsCount }}</span>
+                @endif
+            </a>
+
+            <a
+                href="{{ route('super-admin.scripts.index') }}"
+                class="flex flex-col items-center justify-center py-2.5 gap-0.5 {{ request()->routeIs('super-admin.scripts.*') ? 'text-indigo-600 font-semibold' : 'text-slate-500' }}"
+            >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Scripts</span>
+            </a>
+
+            <a
+                href="{{ route('super-admin.tenants.index') }}"
+                class="flex flex-col items-center justify-center py-2.5 gap-0.5 {{ request()->routeIs('super-admin.tenants.*') ? 'text-indigo-600 font-semibold' : 'text-slate-500' }}"
+            >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
+                </svg>
+                <span>Stores</span>
+            </a>
+        </nav>
     </div>
     @include('partials.pwa-scripts')
 </body>

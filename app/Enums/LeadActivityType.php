@@ -6,6 +6,7 @@ enum LeadActivityType: string
 {
     case StageChange = 'stage_change';
     case MessageCopied = 'message_copied';
+    case MessageSent = 'message_sent';
     case Note = 'note';
     case Payment = 'payment';
 
@@ -14,6 +15,7 @@ enum LeadActivityType: string
         return match ($this) {
             self::StageChange => 'Stage Change',
             self::MessageCopied => 'Message Copied',
+            self::MessageSent => 'Message Sent',
             self::Note => 'Note',
             self::Payment => 'Payment',
         };
