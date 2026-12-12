@@ -18,37 +18,39 @@ class WhatsAppDailyPostService
      */
     public function getOrCreateForDate(Tenant $tenant, ?Carbon $date = null, bool $reshuffle = false): WhatsAppDailyPost
     {
-        $postDate = ($date ?? now())->toDateString();
+        return $this->runForTenant($tenant, function () use ($tenant, $date, $reshuffle): WhatsAppDailyPost {
+            $postDate = ($date ?? now())->toDateString();
 
-        $existing = WhatsAppDailyPost::withoutGlobalScopes()
-            ->where('tenant_id', $tenant->id)
-            ->whereDate('post_date', $postDate)
-            ->first();
+            $existing = WhatsAppDailyPost::withoutGlobalScopes()
+                ->where('tenant_id', $tenant->id)
+                ->whereDate('post_date', $postDate)
+                ->first();
 
-        if ($existing && ! $reshuffle && ! empty($existing->product_ids)) {
-            return $existing;
-        }
+            if ($existing && ! $reshuffle && ! empty($existing->product_ids)) {
+                return $existing;
+            }
 
-        $excludeIds = $reshuffle && $existing ? ($existing->product_ids ?? []) : [];
-        $picked = $this->pickProductsForDate($tenant, $date ?? now(), 4, $excludeIds);
-        $productIds = $picked->pluck('id')->values()->all();
+            $excludeIds = $reshuffle && $existing ? ($existing->product_ids ?? []) : [];
+            $picked = $this->pickProductsForDate($tenant, $date ?? now(), 4, $excludeIds);
+            $productIds = $picked->pluck('id')->values()->all();
 
-        if ($existing) {
-            $existing->update([
+            if ($existing) {
+                $existing->update([
+                    'product_ids' => $productIds,
+                    'posted_product_ids' => [],
+                    'posted_at' => null,
+                ]);
+
+                return $existing->refresh();
+            }
+
+            return WhatsAppDailyPost::withoutGlobalScopes()->create([
+                'tenant_id' => $tenant->id,
+                'post_date' => $postDate,
                 'product_ids' => $productIds,
                 'posted_product_ids' => [],
-                'posted_at' => null,
             ]);
-
-            return $existing->refresh();
-        }
-
-        return WhatsAppDailyPost::withoutGlobalScopes()->create([
-            'tenant_id' => $tenant->id,
-            'post_date' => $postDate,
-            'product_ids' => $productIds,
-            'posted_product_ids' => [],
-        ]);
+        });
     }
 
     /**
@@ -114,12 +116,14 @@ class WhatsAppDailyPostService
             return collect();
         }
 
-        $products = Product::withoutTenancy()
-            ->where('tenant_id', $post->tenant_id)
-            ->whereIn('id', $ids)
-            ->with(['activeVariants' => fn ($q) => $q->withoutTenancy()])
-            ->get()
-            ->keyBy('id');
+        $products = $this->runForTenant($post->tenant, function () use ($post, $ids) {
+            return Product::withoutTenancy()
+                ->where('tenant_id', $post->tenant_id)
+                ->whereIn('id', $ids)
+                ->with(['activeVariants' => fn ($q) => $q->withoutTenancy()])
+                ->get()
+                ->keyBy('id');
+        });
 
         return collect($ids)
             ->map(fn (int $id): ?Product => $products->get($id))
@@ -189,5 +193,31 @@ class WhatsAppDailyPostService
         $post->update(['notified_at' => now()]);
 
         return true;
+    }
+
+    /**
+     * Temporarily bind CurrentTenant when running inside an HTTP cron or multi-tenant loop.
+     *
+     * @template T
+     *
+     * @param  callable(): T  $callback
+     * @return T
+     */
+    private function runForTenant(Tenant $tenant, callable $callback): mixed
+    {
+        $currentTenant = app(CurrentTenant::class);
+        $previous = $currentTenant->get();
+
+        $currentTenant->set($tenant);
+
+        try {
+            return $callback();
+        } finally {
+            if ($previous) {
+                $currentTenant->set($previous);
+            } else {
+                $currentTenant->forget();
+            }
+        }
     }
 }
