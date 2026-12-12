@@ -150,7 +150,7 @@
                                 @if (($prod->link_clicks ?? 0) > 0)
                                     <div class="absolute bottom-2.5 left-2.5">
                                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/75 text-white">
-                                            {{ number_format($prod->link_clicks) }} clicks
+                                            WA: {{ number_format($prod->whatsapp_clicks ?? 0) }} &bull; Web: {{ number_format($prod->website_clicks ?? 0) }}
                                         </span>
                                     </div>
                                 @endif

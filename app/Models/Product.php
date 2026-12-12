@@ -26,6 +26,8 @@ class Product extends Model
         'status',
         'is_featured',
         'link_clicks',
+        'whatsapp_clicks',
+        'website_clicks',
         'total_time_seconds',
     ];
 
@@ -37,6 +39,8 @@ class Product extends Model
             'brand_tags' => 'array',
             'is_featured' => 'boolean',
             'link_clicks' => 'integer',
+            'whatsapp_clicks' => 'integer',
+            'website_clicks' => 'integer',
             'total_time_seconds' => 'integer',
         ];
     }

@@ -107,10 +107,25 @@ class ProductController extends Controller
         ));
     }
 
-    public function show(string $slug): View
+    public function show(Request $request, string $slug): View
     {
         $product = Product::with(['category', 'activeVariants'])->where('slug', $slug)->firstOrFail();
         $product->increment('link_clicks');
+
+        $source = strtolower((string) ($request->query('utm_source') ?? $request->query('ref') ?? ''));
+        $referer = strtolower((string) $request->headers->get('referer', ''));
+        $userAgent = strtolower((string) $request->userAgent());
+
+        $isWhatsApp = in_array($source, ['whatsapp', 'wa'], true)
+            || str_contains($referer, 'whatsapp')
+            || str_contains($referer, 'wa.me')
+            || str_contains($userAgent, 'whatsapp');
+
+        if ($isWhatsApp) {
+            $product->increment('whatsapp_clicks');
+        } else {
+            $product->increment('website_clicks');
+        }
 
         $relatedProducts = Product::with(['category', 'activeVariants'])
             ->where('category_id', $product->category_id)

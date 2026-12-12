@@ -22,7 +22,10 @@
             <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Link Clicks</div>
                 <div class="font-display font-extrabold text-2xl text-slate-900 mt-2">{{ number_format($totalClicks) }}</div>
-                <div class="text-[11px] text-slate-500 mt-1">Avg. {{ $formattedAvgTimeOverall }} on page</div>
+                <div class="text-[11px] text-slate-500 mt-1">
+                    <span class="text-emerald-700 font-semibold">{{ number_format($totalWhatsappClicks) }} WhatsApp</span> &bull;
+                    <span class="text-indigo-700 font-semibold">{{ number_format($totalWebsiteClicks) }} Website</span>
+                </div>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
@@ -77,9 +80,9 @@
                                     <span class="text-xs font-extrabold text-slate-900">₦{{ number_format($prod->base_price, 0) }}</span>
                                 </div>
                                 <div class="font-display font-bold text-base text-slate-900 line-clamp-1">{{ $prod->name }}</div>
-                                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-                                    <span><strong class="text-slate-900">{{ number_format($row['clicks']) }}</strong> clicks</span>
-                                    <span><strong class="text-slate-900">{{ $row['formatted_avg_time'] }}</strong> avg time</span>
+                                <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-600">
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[11px]">{{ number_format($row['whatsapp_clicks']) }} WhatsApp</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[11px]">{{ number_format($row['website_clicks']) }} Website</span>
                                     <span><strong class="text-emerald-700">{{ number_format($row['units_sold']) }}</strong> sold</span>
                                 </div>
                             </div>
@@ -122,7 +125,9 @@
                             <th class="px-5 py-3">Product</th>
                             <th class="px-4 py-3">Category</th>
                             <th class="px-4 py-3">Price</th>
-                            <th class="px-4 py-3">Link Clicks</th>
+                            <th class="px-4 py-3">WhatsApp</th>
+                            <th class="px-4 py-3">Website</th>
+                            <th class="px-4 py-3">Total Clicks</th>
                             <th class="px-4 py-3">Avg. Time</th>
                             <th class="px-4 py-3">Units Sold</th>
                             <th class="px-4 py-3">Conv. Rate</th>
@@ -140,9 +145,17 @@
                                 <td class="px-4 py-3.5 text-slate-500">{{ $prod->category?->name ?? 'Uncategorized' }}</td>
                                 <td class="px-4 py-3.5 font-semibold text-slate-800">₦{{ number_format($prod->base_price, 0) }}</td>
                                 <td class="px-4 py-3.5">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold">
-                                        {{ number_format($row['clicks']) }}
+                                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
+                                        {{ number_format($row['whatsapp_clicks']) }}
                                     </span>
+                                </td>
+                                <td class="px-4 py-3.5">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold">
+                                        {{ number_format($row['website_clicks']) }}
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3.5 font-bold text-slate-800">
+                                    {{ number_format($row['clicks']) }}
                                 </td>
                                 <td class="px-4 py-3.5 font-semibold text-slate-700">{{ $row['formatted_avg_time'] }}</td>
                                 <td class="px-4 py-3.5 font-bold text-emerald-700">{{ number_format($row['units_sold']) }}</td>

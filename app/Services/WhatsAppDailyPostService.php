@@ -139,7 +139,7 @@ class WhatsAppDailyPostService
         $storeName = (string) $tenant->setting('branding.name', $tenant->name);
         $currency = (string) $tenant->setting('currency_symbol', '₦');
         $price = $currency.number_format((float) $product->base_price);
-        $url = route('products.show', $product->slug);
+        $url = route('products.show', ['slug' => $product->slug, 'ref' => 'wa']);
 
         $lines = [
             "✨ *{$product->name}* — {$price}",

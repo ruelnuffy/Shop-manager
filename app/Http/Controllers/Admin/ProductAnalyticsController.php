@@ -32,6 +32,8 @@ class ProductAnalyticsController extends Controller
             ->map(function (Product $product) use ($salesByProduct): array {
                 $salesRow = $salesByProduct->get($product->id);
                 $clicks = (int) ($product->link_clicks ?? 0);
+                $whatsappClicks = (int) ($product->whatsapp_clicks ?? 0);
+                $websiteClicks = (int) ($product->website_clicks ?? 0);
                 $totalTimeSeconds = (int) ($product->total_time_seconds ?? 0);
                 $avgTimeSeconds = $clicks > 0 ? (int) round($totalTimeSeconds / $clicks) : 0;
                 $unitsSold = (int) ($salesRow->units_sold ?? 0);
@@ -50,6 +52,8 @@ class ProductAnalyticsController extends Controller
                 return [
                     'product' => $product,
                     'clicks' => $clicks,
+                    'whatsapp_clicks' => $whatsappClicks,
+                    'website_clicks' => $websiteClicks,
                     'total_time_seconds' => $totalTimeSeconds,
                     'avg_time_seconds' => $avgTimeSeconds,
                     'formatted_avg_time' => $this->formatDuration($avgTimeSeconds),
@@ -64,6 +68,8 @@ class ProductAnalyticsController extends Controller
             ->values();
 
         $totalClicks = $products->sum('clicks');
+        $totalWhatsappClicks = $products->sum('whatsapp_clicks');
+        $totalWebsiteClicks = $products->sum('website_clicks');
         $totalTimeSeconds = $products->sum('total_time_seconds');
         $avgTimeOverall = $totalClicks > 0 ? (int) round($totalTimeSeconds / $totalClicks) : 0;
         $formattedAvgTimeOverall = $this->formatDuration($avgTimeOverall);
@@ -77,6 +83,8 @@ class ProductAnalyticsController extends Controller
             'products',
             'suggestedProducts',
             'totalClicks',
+            'totalWhatsappClicks',
+            'totalWebsiteClicks',
             'formattedAvgTimeOverall',
             'totalUnitsSold',
             'totalRevenue',

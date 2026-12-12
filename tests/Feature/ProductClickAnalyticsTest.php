@@ -60,15 +60,18 @@ class ProductClickAnalyticsTest extends TestCase
             'status' => 'active',
         ]);
 
-        // Simulate 2 link clicks on Signature Tote
+        // Simulate 1 website click and 1 WhatsApp click on Signature Tote
         $this->withSession(['active_tenant_id' => $tenant->id])
             ->get(route('products.show', $topProduct->slug))
             ->assertOk();
         $this->withSession(['active_tenant_id' => $tenant->id])
-            ->get(route('products.show', $topProduct->slug))
+            ->get(route('products.show', ['slug' => $topProduct->slug, 'ref' => 'wa']))
             ->assertOk();
 
-        $this->assertSame(2, $topProduct->fresh()->link_clicks);
+        $freshTop = $topProduct->fresh();
+        $this->assertSame(2, $freshTop->link_clicks);
+        $this->assertSame(1, $freshTop->website_clicks);
+        $this->assertSame(1, $freshTop->whatsapp_clicks);
         $this->assertSame(0, $otherProduct->fresh()->link_clicks);
 
         // Simulate 90 seconds active time on Signature Tote
@@ -118,7 +121,8 @@ class ProductClickAnalyticsTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.products.index'))
             ->assertOk()
-            ->assertSee('2 clicks')
+            ->assertSee('WA: 1')
+            ->assertSee('Web: 1')
             ->assertSee(route('admin.product-analytics.index'));
     }
 }
