@@ -9,6 +9,7 @@
 <button
     id="pwa-floating-btn"
     type="button"
+    style="right: auto;"
     class="inline-flex fixed bottom-20 left-4 md:bottom-6 md:left-6 z-[65] items-center gap-2 px-3.5 py-2.5 rounded-full bg-slate-900/95 hover:bg-slate-800 text-white text-xs font-bold shadow-xl shadow-slate-950/25 border border-white/15 backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
     aria-label="Install {{ $pwaInstallBrand }} App"
 >
@@ -21,7 +22,7 @@
 <!-- Layer 1: Floating Install Banner (Android/Desktop via beforeinstallprompt + iOS Safari) -->
 <div
     id="pwa-install-banner"
-    class="hidden fixed bottom-20 md:bottom-4 right-4 left-4 sm:left-auto z-[70] max-w-sm bg-slate-900 text-white rounded-2xl shadow-2xl border border-white/10 p-3.5 items-center gap-3"
+    class="hidden fixed bottom-24 right-4 left-4 sm:left-auto z-[70] max-w-sm bg-slate-900 text-white rounded-2xl shadow-2xl border border-white/10 p-3.5 items-center gap-3"
     role="region"
     aria-label="Install App"
 >
