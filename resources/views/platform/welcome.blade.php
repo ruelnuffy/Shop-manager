@@ -388,12 +388,12 @@
         <!-- ═══════════════════════════════════════════════════════════ -->
         <!-- SECTION 1: ROYAL BLUE HERO CONTENT                          -->
         <!-- ═══════════════════════════════════════════════════════════ -->
-        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10 pt-10 sm:pt-14 lg:pt-14 pb-16 sm:pb-20 lg:pb-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10 pt-16 sm:pt-20 lg:pt-20 pb-20 sm:pb-24 lg:pb-24">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-14 lg:gap-12 items-center">
 
                 <!-- Left: Hero Text & Call to Actions -->
-                <div class="lg:col-span-6 space-y-8 sm:space-y-9 text-center lg:text-left">
-                    <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl lg:text-[60px] xl:text-[68px] tracking-tight leading-[1.08]">
+                <div class="lg:col-span-6 space-y-12 sm:space-y-12 lg:space-y-10 text-center lg:text-left">
+                    <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl lg:text-[60px] xl:text-[68px] tracking-tight leading-[1.1]">
                         Sell anywhere.<br class="hidden sm:inline">
                         It all lands in one place.
                     </h1>
