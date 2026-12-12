@@ -561,22 +561,9 @@
                                                 <span>Post to WhatsApp</span>
                                             </a>
                                         </div>
-                                        <div class="flex items-center gap-2">
-                                            <a href="{{ $productUrl }}" class="flex-1 px-4 py-2.5 rounded-full bg-black hover:bg-brand-pink text-white text-xs font-bold uppercase tracking-wider transition duration-150 flex items-center justify-center">
-                                                Select &amp; Order
-                                            </a>
-                                            @if ($whatsappNum !== '')
-                                                <a
-                                                    href="https://wa.me/{{ $whatsappNum }}?text={{ rawurlencode("Hello {$brandName}, I want to order {$prod->name} ({$productPriceLabel}): {$productUrl}") }}"
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    class="px-3.5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shrink-0"
-                                                    title="Order via WhatsApp"
-                                                >
-                                                    WhatsApp
-                                                </a>
-                                            @endif
-                                        </div>
+                                        <a href="{{ $productUrl }}" class="w-full px-4 py-2.5 rounded-full bg-black hover:bg-brand-pink text-white text-xs font-bold uppercase tracking-wider transition duration-150 flex items-center justify-center">
+                                            Select &amp; Order
+                                        </a>
                                     </div>
                                 </div>
                             </div>

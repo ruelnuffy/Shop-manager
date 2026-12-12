@@ -264,6 +264,8 @@
                             @php
                                 $productUrl = route('products.show', $prod->slug);
                                 $productPriceLabel = '₦'.number_format($prod->base_price, 0);
+                                $productImageUrl = $prod->featured_image_url ?? '';
+                                $whatsappShareText = $prod->name.' — '.$productPriceLabel."\nCheck website for more details:\n".$productUrl;
                                 $catSlug = $prod->category?->slug ?? 'all';
                                 $stockQty = $prod->totalStock();
                             @endphp
@@ -305,16 +307,15 @@
                                         <a href="{{ $productUrl }}" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold text-center transition">
                                             Order
                                         </a>
-                                        @if ($whatsappNum !== '')
-                                            <a
-                                                href="https://wa.me/{{ $whatsappNum }}?text={{ rawurlencode("Hello {$brandName}, I want to order {$prod->name} ({$productPriceLabel}): {$productUrl}") }}"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold text-center transition"
-                                            >
-                                                WhatsApp
-                                            </a>
-                                        @endif
+                                        <a
+                                            href="https://wa.me/?text={{ rawurlencode($whatsappShareText) }}"
+                                            target="_blank"
+                                            rel="noopener"
+                                            onclick="if (window.shareProductToWhatsApp) { event.preventDefault(); window.shareProductToWhatsApp({{ \Illuminate\Support\Js::from($prod->name) }}, {{ \Illuminate\Support\Js::from($productPriceLabel) }}, {{ \Illuminate\Support\Js::from($productUrl) }}, {{ \Illuminate\Support\Js::from($productImageUrl) }}); }"
+                                            class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold text-center transition"
+                                        >
+                                            Post to WhatsApp
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -394,6 +395,7 @@
             @endif
         </nav>
 
+        @include('partials.whatsapp-share-script')
         @include('partials.pwa-scripts')
     </body>
 </html>
