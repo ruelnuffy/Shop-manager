@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\Tenant;
+use App\Services\CurrentTenant;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -109,6 +111,8 @@ class ProductController extends Controller
 
     public function show(Request $request, string $slug): View
     {
+        $this->resolveTenantFromProductSlug($request, $slug);
+
         $product = Product::with(['category', 'activeVariants'])->where('slug', $slug)->firstOrFail();
         $product->increment('link_clicks');
 
@@ -147,6 +151,8 @@ class ProductController extends Controller
             return response()->json(['ok' => false], 422);
         }
 
+        $this->resolveTenantFromProductSlug($request, $slug);
+
         $cappedSeconds = min($seconds, 1800);
         $product = Product::where('slug', $slug)->first();
 
@@ -157,5 +163,36 @@ class ProductController extends Controller
         $product->increment('total_time_seconds', $cappedSeconds);
 
         return response()->json(['ok' => true]);
+    }
+
+    /**
+     * Resolve and bind the owning tenant when a shared product link is opened without an active store session.
+     */
+    protected function resolveTenantFromProductSlug(Request $request, string $slug): void
+    {
+        $currentTenant = app(CurrentTenant::class);
+        if ($currentTenant->check()) {
+            return;
+        }
+
+        $product = Product::withoutGlobalScopes()->where('slug', $slug)->first();
+        if (! $product) {
+            abort(404);
+        }
+
+        $tenant = Tenant::find($product->tenant_id);
+        if (! $tenant) {
+            abort(404);
+        }
+
+        $currentTenant->set($tenant);
+
+        if ($request->hasSession()) {
+            $request->session()->put('active_tenant_id', $tenant->id);
+        }
+
+        if (function_exists('setPermissionsTeamId')) {
+            setPermissionsTeamId($tenant->id);
+        }
     }
 }
