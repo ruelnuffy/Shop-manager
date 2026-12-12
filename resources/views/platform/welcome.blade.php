@@ -737,6 +737,10 @@
                             </div>
 
                             <div class="space-y-1">
+                                <div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                                    <span>Others</span>
+                                    <span class="line-through font-semibold text-slate-400" style="text-decoration-color: rgba(244, 63, 94, 0.75); text-decoration-thickness: 1.5px;">₦15,000</span>
+                                </div>
                                 <div class="flex flex-wrap items-baseline gap-1.5">
                                     <span class="billing-price font-display font-extrabold text-3xl sm:text-4xl text-slate-950 whitespace-nowrap" data-monthly="₦5,000" data-annual="₦4,000">₦5,000</span>
                                     <span class="text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">/ month</span>
@@ -786,6 +790,10 @@
                             </div>
 
                             <div class="space-y-1">
+                                <div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                                    <span>Others</span>
+                                    <span class="line-through font-semibold text-slate-400" style="text-decoration-color: rgba(244, 63, 94, 0.75); text-decoration-thickness: 1.5px;">₦25,000</span>
+                                </div>
                                 <div class="flex flex-wrap items-baseline gap-1.5">
                                     <span class="billing-price font-display font-extrabold text-3xl sm:text-4xl text-blue-600 whitespace-nowrap" data-monthly="₦10,000" data-annual="₦8,000">₦10,000</span>
                                     <span class="text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">/ month</span>
@@ -831,6 +839,10 @@
                             </div>
 
                             <div class="space-y-1">
+                                <div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                                    <span>Others</span>
+                                    <span class="line-through font-semibold text-slate-400" style="text-decoration-color: rgba(244, 63, 94, 0.75); text-decoration-thickness: 1.5px;">₦50,000</span>
+                                </div>
                                 <div class="flex flex-wrap items-baseline gap-1.5">
                                     <span class="billing-price font-display font-extrabold text-3xl sm:text-4xl text-slate-950 whitespace-nowrap" data-monthly="₦25,000" data-annual="₦20,000">₦25,000</span>
                                     <span class="text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">/ month</span>
