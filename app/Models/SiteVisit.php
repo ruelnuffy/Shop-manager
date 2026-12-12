@@ -89,4 +89,32 @@ class SiteVisit extends Model
             'is_bot' => $isBot,
         ];
     }
+
+    /**
+     * Resolve a clean human-readable traffic source label from the referer URL.
+     */
+    public function sourceLabel(): string
+    {
+        $referer = trim((string) $this->referer);
+        if ($referer === '') {
+            return 'Direct';
+        }
+
+        $host = strtolower((string) parse_url($referer, PHP_URL_HOST));
+        $host = preg_replace('/^www\./', '', $host) ?? $host;
+
+        if ($host === '') {
+            return 'Direct';
+        }
+
+        return match (true) {
+            str_contains($host, 'whatsapp') || str_contains($host, 'wa.me') => 'WhatsApp',
+            str_contains($host, 'instagram') || $host === 'l.instagram.com' => 'Instagram',
+            str_contains($host, 'facebook') || str_contains($host, 'fb.com') || $host === 'lm.facebook.com' => 'Facebook',
+            str_contains($host, 'tiktok') => 'TikTok',
+            str_contains($host, 'google.') => 'Google',
+            str_contains($host, 't.co') || str_contains($host, 'twitter') || $host === 'x.com' => 'X / Twitter',
+            default => $host,
+        };
+    }
 }
