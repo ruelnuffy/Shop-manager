@@ -214,24 +214,27 @@
             <div
                 x-show="editModalOpen"
                 x-cloak
-                class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4"
+                class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4 overflow-y-auto"
                 style="display: none;"
             >
                 <div
                     @click.outside="closeEdit()"
-                    class="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto"
+                    class="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+                    style="max-height: 86dvh;"
                 >
-                    <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-100">
+                    <div class="shrink-0 flex items-center justify-between p-4 sm:p-5 border-b border-slate-100 bg-white">
                         <div>
                             <h2 class="text-sm font-extrabold text-slate-900">Edit Product</h2>
                             <p class="text-[11px] text-slate-500">Update price, title, category, image, or status</p>
                         </div>
-                        <button type="button" @click="closeEdit()" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+                        <button type="button" @click="closeEdit()" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 text-xl leading-none cursor-pointer">&times;</button>
                     </div>
 
-                    <form :action="editing.update_url" method="POST" enctype="multipart/form-data" class="p-4 sm:p-5 space-y-4 text-xs">
+                    <form :action="editing.update_url" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0">
                         @csrf
                         @method('PUT')
+
+                        <div class="p-4 sm:p-5 space-y-4 text-xs overflow-y-auto overscroll-contain flex-1 min-h-0" style="-webkit-overflow-scrolling: touch;">
 
                         <div class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
                             <div class="w-16 h-16 rounded-xl bg-white border border-slate-200 overflow-hidden shrink-0">
@@ -314,7 +317,9 @@
                             ></textarea>
                         </div>
 
-                        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        </div>
+
+                        <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-t border-slate-100 bg-white">
                             <a :href="editing.full_edit_url" class="text-xs font-bold text-indigo-600 hover:underline">
                                 Full Edit (Variants &amp; Gallery) &rarr;
                             </a>
