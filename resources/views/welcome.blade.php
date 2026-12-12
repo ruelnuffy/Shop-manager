@@ -151,20 +151,6 @@
             <!-- HERO SECTION: Statement Typography (Inspired by "NOHO") -->
             <section class="pt-8 sm:pt-16 pb-12 sm:pb-24 bg-white">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <!-- Editorial Pill Badges -->
-                    <div class="flex items-center justify-center flex-wrap gap-2 mb-4 sm:mb-6">
-                        @if ($seasonBadge)
-                            <span class="px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase bg-brand-pink-50 text-brand-pink-800 border border-brand-pink-200">
-                                {{ $seasonBadge }}
-                            </span>
-                        @endif
-                        @if ($locationBadge)
-                            <span class="px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase bg-[#f4f4f4] text-brand-charcoal/80 border border-black/5">
-                                {{ $locationBadge }}
-                            </span>
-                        @endif
-                    </div>
-
                     <!-- Statement Oversized Title -->
                     <h1 class="font-display font-extrabold text-4xl sm:text-6xl md:text-8xl lg:text-[104px] tracking-tight text-brand-charcoal leading-[1.05] sm:leading-[0.9] select-none hover:tracking-tighter transition-all duration-700">
                         <span class="block text-xs sm:text-xl md:text-2xl font-bold uppercase tracking-[0.25em] text-brand-charcoal/40 mb-1 sm:mb-3">{{ $brandTagline }}</span>
