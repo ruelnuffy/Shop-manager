@@ -400,9 +400,7 @@
 
                     <div class="flex items-center justify-center lg:justify-start pt-2">
                         <a
-                            href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="{{ route('register') }}"
                             class="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-blue-800 font-extrabold text-sm uppercase tracking-wider transition shadow-xl shadow-blue-950/20 flex items-center justify-center gap-2.5 active:scale-95"
                         >
                             <span>Sign Up</span>
