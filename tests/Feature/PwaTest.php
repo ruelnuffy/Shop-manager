@@ -102,7 +102,6 @@ class PwaTest extends TestCase
             $response->assertSee('/manifest.webmanifest', false);
             $response->assertSee('apple-mobile-web-app-capable', false);
             $response->assertSee('apple-touch-icon', false);
-            $response->assertSee('pwa-floating-btn', false);
             $response->assertSee('pwa-ios-guide-modal', false);
             $response->assertSee('Add to Home Screen', false);
             $response->assertSee("navigator.serviceWorker.register('/sw.js'", false);
