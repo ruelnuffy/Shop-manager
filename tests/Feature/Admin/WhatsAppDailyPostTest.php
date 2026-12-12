@@ -111,11 +111,12 @@ class WhatsAppDailyPostTest extends TestCase
         $this->assertSame([], $dailyPost->fresh()->posted_product_ids);
     }
 
-    public function test_daily_command_notifies_store_admin_once_per_day_and_links_to_whatsapp_posts(): void
+    public function test_daily_command_notifies_store_admin_once_per_day_and_skips_stores_without_active_products(): void
     {
         Notification::fake();
 
         [$tenant, $admin] = $this->createStoreWithProducts('ramah-store', 3);
+        [$emptyTenant, $emptyAdmin] = $this->createStoreWithProducts('empty-store', 0);
 
         $this->artisan('whatsapp:send-daily-picks')
             ->assertExitCode(0);
@@ -129,6 +130,9 @@ class WhatsAppDailyPostTest extends TestCase
                     && str_contains($notification->actionUrl, '/admin/whatsapp-posts');
             }
         );
+
+        Notification::assertNotSentTo($emptyAdmin, StoreActivityNotification::class);
+        $this->assertDatabaseMissing('whatsapp_daily_posts', ['tenant_id' => $emptyTenant->id]);
 
         $dailyPost = WhatsAppDailyPost::withoutGlobalScopes()
             ->where('tenant_id', $tenant->id)

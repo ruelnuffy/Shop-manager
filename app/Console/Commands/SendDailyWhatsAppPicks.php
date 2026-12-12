@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Tenant;
 use App\Services\WhatsAppDailyPostService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class SendDailyWhatsAppPicks extends Command
 {
@@ -20,7 +21,7 @@ class SendDailyWhatsAppPicks extends Command
      *
      * @var string
      */
-    protected $description = 'Pick daily storefront products for each active store and email admins a ready-to-post WhatsApp link';
+    protected $description = 'Pick daily storefront products for each active store with products and email admins a ready-to-post WhatsApp link';
 
     /**
      * Execute the console command.
@@ -32,6 +33,7 @@ class SendDailyWhatsAppPicks extends Command
         $sentCount = 0;
 
         $tenants = Tenant::where('status', 'active')
+            ->whereHas('products', fn ($q) => $q->withoutTenancy()->where('status', 'active'))
             ->when(filled($tenantFilter), function ($q) use ($tenantFilter) {
                 if (ctype_digit((string) $tenantFilter)) {
                     $q->where('id', (int) $tenantFilter);
@@ -42,14 +44,18 @@ class SendDailyWhatsAppPicks extends Command
             ->get();
 
         foreach ($tenants as $tenant) {
-            $post = $service->getOrCreateForDate($tenant, now());
+            try {
+                $post = $service->getOrCreateForDate($tenant, now());
 
-            if (! $force && $post->notified_at !== null) {
-                continue;
-            }
+                if (! $force && $post->notified_at !== null) {
+                    continue;
+                }
 
-            if ($service->sendDailyReadyNotification($tenant, $post)) {
-                $sentCount++;
+                if ($service->sendDailyReadyNotification($tenant, $post)) {
+                    $sentCount++;
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Failed to send daily WhatsApp picks for tenant '.$tenant->id.': '.$e->getMessage());
             }
         }
 

@@ -1,0 +1,17 @@
+name: Daily WhatsApp Product Picks Reminder
+
+on:
+  schedule:
+    # 07:30 UTC = 08:30 AM WAT (Nigeria)
+    - cron: '30 7 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-daily-picks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger ShopManager Daily WhatsApp Picks
+        run: |
+          RESPONSE=$(curl -sS --max-time 60 "https://shopmanager.name.ng/cpanel-deploy?key=${{ secrets.CPANEL_SETUP_KEY }}&format=json&action=send_daily_whatsapp_posts")
+          echo "$RESPONSE"
+          echo "$RESPONSE" | grep -q '"success":true'
