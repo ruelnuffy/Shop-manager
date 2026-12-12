@@ -171,6 +171,26 @@
                         {{ $brandName }}
                     </h1>
 
+                    <!-- Above-the-fold Conversion CTAs -->
+                    <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
+                        <a
+                            href="{{ route('products.index') }}"
+                            class="px-6 py-3 rounded-full bg-black hover:bg-brand-pink text-white text-xs font-bold uppercase tracking-wider transition duration-150 shadow-lg shadow-black/15"
+                        >
+                            Shop New Drops &rarr;
+                        </a>
+                        @if ($whatsappUrl !== '')
+                            <a
+                                href="{{ $whatsappUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="px-6 py-3 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider transition duration-150"
+                            >
+                                Order on WhatsApp
+                            </a>
+                        @endif
+                    </div>
+
                     <!-- Hero Visual Showcase (Editable from Store Admin -> Storefront) -->
                     <div class="mt-8 sm:mt-14 max-w-5xl mx-auto">
                         <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-black border border-black/[0.08] shadow-2xl shadow-black/10 aspect-[16/10] sm:aspect-[21/9] group">
@@ -208,6 +228,38 @@
                                     <span>Shop Collection</span>
                                     <span>&rarr;</span>
                                 </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trust & Traction Strip -->
+                    <div class="mt-8 sm:mt-10 max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+                        <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-extrabold shrink-0">✓</span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-brand-charcoal truncate">Verified Store</div>
+                                <div class="text-[11px] text-brand-charcoal/55 truncate">100% Authentic Pieces</div>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xs font-extrabold shrink-0">⚡</span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-brand-charcoal truncate">Fast Delivery</div>
+                                <div class="text-[11px] text-brand-charcoal/55 truncate">Nationwide Dispatch</div>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-extrabold shrink-0">🔒</span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-brand-charcoal truncate">Secure Checkout</div>
+                                <div class="text-[11px] text-brand-charcoal/55 truncate">Card &amp; Bank Transfer</div>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-extrabold shrink-0">💬</span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-brand-charcoal truncate">Instant Support</div>
+                                <div class="text-[11px] text-brand-charcoal/55 truncate">Direct {{ $conciergeChatLabel }} Help</div>
                             </div>
                         </div>
                     </div>
@@ -411,15 +463,30 @@
                                             </span>
                                         @endif
                                         @if ($prod->inStock())
-                                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black text-white shadow-sm">
-                                                Stock: {{ $prod->totalStock() }}
-                                            </span>
+                                            @php $stockQty = $prod->totalStock(); @endphp
+                                            @if ($stockQty <= 5)
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-white shadow-sm">
+                                                    Only {{ $stockQty }} left!
+                                                </span>
+                                            @else
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black text-white shadow-sm">
+                                                    In Stock
+                                                </span>
+                                            @endif
                                         @else
                                             <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-pink text-white shadow-sm">
                                                 Sold Out
                                             </span>
                                         @endif
                                     </div>
+
+                                    @if (($prod->link_clicks ?? 0) > 0)
+                                        <div class="absolute bottom-3 left-3">
+                                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/75 backdrop-blur-md text-white border border-white/15">
+                                                🔥 Popular
+                                            </span>
+                                        </div>
+                                    @endif
                                 </a>
 
                                 <!-- Product Metadata -->
@@ -466,9 +533,22 @@
                                                 <span>Post to WhatsApp</span>
                                             </a>
                                         </div>
-                                        <a href="{{ $productUrl }}" class="w-full px-4 py-2.5 rounded-full bg-black hover:bg-brand-pink text-white text-xs font-bold uppercase tracking-wider transition duration-150 flex items-center justify-center">
-                                            Select &amp; Order
-                                        </a>
+                                        <div class="flex items-center gap-2">
+                                            <a href="{{ $productUrl }}" class="flex-1 px-4 py-2.5 rounded-full bg-black hover:bg-brand-pink text-white text-xs font-bold uppercase tracking-wider transition duration-150 flex items-center justify-center">
+                                                Select &amp; Order
+                                            </a>
+                                            @if ($whatsappNum !== '')
+                                                <a
+                                                    href="https://wa.me/{{ $whatsappNum }}?text={{ rawurlencode("Hello {$brandName}, I want to order {$prod->name} ({$productPriceLabel}): {$productUrl}") }}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="px-3.5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shrink-0"
+                                                    title="Order via WhatsApp"
+                                                >
+                                                    WhatsApp
+                                                </a>
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -481,6 +561,55 @@
                             Check out all released creations &rarr; <a href="{{ route('products.index') }}" class="font-bold text-brand-charcoal underline underline-offset-4 hover:text-brand-pink transition duration-150">View Full Catalog ({{ \App\Models\Product::count() }} Pieces)</a>
                         </p>
                     </div>
+
+                    <!-- VIP WhatsApp Lead Capture -->
+                    @if ($whatsappNum !== '')
+                        <div
+                            x-data="{ vipName: '', vipPhone: '' }"
+                            class="mt-14 max-w-3xl mx-auto rounded-3xl bg-white border border-black/[0.08] shadow-lg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
+                        >
+                            <div class="space-y-1.5 md:max-w-xs">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    VIP Drop Alerts
+                                </span>
+                                <h3 class="font-display font-extrabold text-lg sm:text-xl text-brand-charcoal">
+                                    Get New Drops &amp; Restocks First
+                                </h3>
+                                <p class="text-xs text-brand-charcoal/60 leading-relaxed">
+                                    Join {{ $brandName }}&apos;s VIP WhatsApp list for early access before pieces sell out.
+                                </p>
+                            </div>
+
+                            <form
+                                @submit.prevent="
+                                    const msg = `Hi {{ addslashes($brandName) }}, please add me to your VIP Drop & Restock Alerts! Name: ${vipName || 'Customer'}, WhatsApp: ${vipPhone || 'N/A'}`;
+                                    window.open('https://wa.me/{{ $whatsappNum }}?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+                                "
+                                class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                            >
+                                <input
+                                    type="text"
+                                    x-model="vipName"
+                                    required
+                                    placeholder="Your name"
+                                    class="rounded-full border-black/15 text-xs py-2.5 px-4 focus:border-black focus:ring-0"
+                                >
+                                <input
+                                    type="tel"
+                                    x-model="vipPhone"
+                                    required
+                                    placeholder="WhatsApp number"
+                                    class="rounded-full border-black/15 text-xs py-2.5 px-4 focus:border-black focus:ring-0"
+                                >
+                                <button
+                                    type="submit"
+                                    class="sm:col-span-2 py-2.5 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer"
+                                >
+                                    Join VIP WhatsApp Alerts &rarr;
+                                </button>
+                            </form>
+                        </div>
+                    @endif
                 </div>
             </section>
 
