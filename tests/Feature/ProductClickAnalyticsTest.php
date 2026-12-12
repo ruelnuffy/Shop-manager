@@ -112,10 +112,9 @@ class ProductClickAnalyticsTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.product-analytics.index'))
             ->assertOk()
-            ->assertSee('Product Clicks &amp; Best-Seller Suggestions', false)
+            ->assertSee('Best Clicks')
             ->assertSee('Signature Tote')
-            ->assertSee('2 clicks')
-            ->assertSee('45s')
+            ->assertSee('2 total clicks')
             ->assertSee('3 sold');
 
         $this->actingAs($admin)

@@ -42,11 +42,11 @@ class ProductAnalyticsController extends Controller
                 $score = ($unitsSold * 10) + ($clicks * 2) + (int) floor(min($avgTimeSeconds, 300) / 15);
 
                 $suggestionLabel = match (true) {
-                    $unitsSold >= 3 && $clicks >= 5 => 'Top Best Seller',
-                    $unitsSold > 0 => 'Proven Seller',
-                    $clicks >= 5 && $avgTimeSeconds >= 20 => 'High Interest — Promote',
-                    $clicks > 0 || $totalTimeSeconds > 0 => 'Getting Attention',
-                    default => 'Needs Promotion',
+                    $unitsSold >= 3 && $clicks >= 5 => 'Best Seller',
+                    $unitsSold > 0 => 'Selling Well',
+                    $clicks >= 5 => 'Hot on Clicks',
+                    $clicks > 0 => 'Getting Clicks',
+                    default => 'Ready to Post',
                 };
 
                 return [
