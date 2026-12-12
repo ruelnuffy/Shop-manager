@@ -1,7 +1,7 @@
 <script>
     window.shareProductToWhatsApp = async function (productName, priceLabel, productUrl, imageUrl) {
         var trackedUrl = productUrl + (productUrl.indexOf('?') === -1 ? '?ref=wa' : '&ref=wa');
-        var caption = productName + ' — ' + priceLabel + '\nCheck website for more details:\n' + trackedUrl;
+        var caption = productName + ' — ' + priceLabel + '\nOrder here: ' + trackedUrl;
         var fallbackUrl = 'https://wa.me/?text=' + encodeURIComponent(caption);
 
         async function loadImageAsFile(url) {

@@ -142,17 +142,15 @@ class WhatsAppDailyPostService
         $url = route('products.show', ['slug' => $product->slug, 'ref' => 'wa']);
 
         $lines = [
-            "✨ *{$product->name}* — {$price}",
+            "*{$product->name}* — {$price}",
+            "Order here: {$url}",
         ];
 
         $desc = trim(strip_tags((string) $product->description));
         if ($desc !== '') {
-            $lines[] = Str::limit($desc, 120);
+            $lines[] = '';
+            $lines[] = Str::limit($desc, 90);
         }
-
-        $lines[] = '';
-        $lines[] = "Order directly from {$storeName}:";
-        $lines[] = $url;
 
         return implode("\n", $lines);
     }
