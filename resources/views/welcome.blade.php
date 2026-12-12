@@ -87,7 +87,7 @@
     <body class="font-sans antialiased bg-[#fbfbfb] text-brand-charcoal selection:bg-brand-pink-100 selection:text-brand-pink-900 min-h-screen flex flex-col relative pb-20">
 
         <!-- Awwwards-Style Minimalist Top Header -->
-        <header class="w-full bg-white/95 backdrop-blur-md border-b border-black/[0.06] sticky top-0 z-50">
+        <header class="w-full bg-white/95 backdrop-blur-md shadow-xs sticky top-0 z-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
                     <!-- Left: Logo & Micro Links -->
@@ -149,7 +149,7 @@
         <!-- Main Content -->
         <main class="flex-grow">
             <!-- HERO SECTION: Statement Typography (Inspired by "NOHO") -->
-            <section class="pt-8 sm:pt-16 pb-12 sm:pb-24 border-b border-black/[0.06] bg-white">
+            <section class="pt-8 sm:pt-16 pb-12 sm:pb-24 bg-white">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <!-- Editorial Pill Badges -->
                     <div class="flex items-center justify-center flex-wrap gap-2 mb-4 sm:mb-6">
@@ -193,7 +193,7 @@
 
                     <!-- Hero Visual Showcase (Editable from Store Admin -> Storefront) -->
                     <div class="mt-8 sm:mt-14 max-w-5xl mx-auto">
-                        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-black border border-black/[0.08] shadow-2xl shadow-black/10 aspect-[16/10] sm:aspect-[21/9] group">
+                        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-black shadow-2xl shadow-black/10 aspect-[16/10] sm:aspect-[21/9] group">
                             @if ($customHeroImage)
                                 <img
                                     src="{{ str_starts_with($customHeroImage, 'http') ? $customHeroImage : asset($customHeroImage) }}"
@@ -234,7 +234,7 @@
 
                     <!-- Trust & Traction Strip -->
                     <div class="mt-8 sm:mt-10 max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 text-left">
-                        <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
+                        <div class="p-3.5 rounded-2xl bg-white shadow-sm flex items-center gap-2.5">
                             <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
                             </span>
@@ -243,7 +243,7 @@
                                 <div class="text-[11px] text-brand-charcoal/55 truncate">100% Authentic Pieces</div>
                             </div>
                         </div>
-                        <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
+                        <div class="p-3.5 rounded-2xl bg-white shadow-sm flex items-center gap-2.5">
                             <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                             </span>
@@ -252,7 +252,7 @@
                                 <div class="text-[11px] text-brand-charcoal/55 truncate">Nationwide Dispatch</div>
                             </div>
                         </div>
-                        <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
+                        <div class="p-3.5 rounded-2xl bg-white shadow-sm flex items-center gap-2.5">
                             <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                             </span>
@@ -261,7 +261,7 @@
                                 <div class="text-[11px] text-brand-charcoal/55 truncate">Card &amp; Bank Transfer</div>
                             </div>
                         </div>
-                        <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
+                        <div class="p-3.5 rounded-2xl bg-white shadow-sm flex items-center gap-2.5">
                             <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
                             </span>
@@ -303,9 +303,9 @@
                     ];
                 }
             @endphp
-            <section class="py-12 sm:py-16 bg-white border-b border-black/[0.06]">
+            <section class="py-12 sm:py-16 bg-white">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex items-center justify-between gap-3 mb-8 border-b border-black/[0.06] pb-4">
+                    <div class="flex items-center justify-between gap-3 mb-8 pb-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-charcoal/50">Storefront Highlights</span>
                             <h2 class="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-brand-charcoal mt-1">
@@ -340,7 +340,7 @@
                                 $featImage = ! empty($feat['image']) ? $feat['image'] : ($fallbackFeatureImages[$idx] ?? null);
                             @endphp
                             @if (!empty($featImage) || !empty($feat['title']))
-                                <a href="{{ $feat['link'] ?? route('products.index') }}" class="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-black border border-black/10 shadow-lg hover:shadow-2xl transition duration-500 aspect-[4/3] flex flex-col justify-end p-5 sm:p-6">
+                                <a href="{{ $feat['link'] ?? route('products.index') }}" class="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-black shadow-lg hover:shadow-2xl transition duration-500 aspect-[4/3] flex flex-col justify-end p-5 sm:p-6">
                                     @if (!empty($featImage))
                                         <img
                                             src="{{ str_starts_with($featImage, 'http') ? $featImage : asset($featImage) }}"
@@ -385,7 +385,7 @@
                     ->get();
             @endphp
             @if ($videoProducts->count() > 0)
-                <section class="py-16 bg-[#111215] text-white border-b border-white/10 overflow-hidden">
+                <section class="py-16 bg-[#111215] text-white overflow-hidden">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                             <div>
@@ -405,7 +405,7 @@
                         <!-- Horizontal Reels Grid -->
                         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                             @foreach ($videoProducts as $vp)
-                                <div class="group relative rounded-2xl overflow-hidden bg-[#1d1f24] border border-white/10 hover:border-brand-pink/50 transition-all duration-300 flex flex-col justify-between aspect-[9/16]">
+                                <div class="group relative rounded-2xl overflow-hidden bg-[#1d1f24] shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between aspect-[9/16]">
                                     <!-- Video Element with Hover Play -->
                                     <video
                                         src="{{ asset($vp->video_url) }}"
@@ -472,7 +472,7 @@
                     <!-- Products Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
                         @foreach ($products as $index => $prod)
-                            <div class="group bg-white rounded-2xl overflow-hidden border border-black/[0.06] hover:border-black/20 hover:shadow-xl hover:shadow-black/5 transition-all duration-300 flex flex-col">
+                            <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-black/10 transition-all duration-300 flex flex-col">
                                 <!-- Image Frame with Video Indicator -->
                                 <a href="{{ route('products.show', $prod->slug) }}" class="aspect-[4/5] relative overflow-hidden bg-[#f2f2f2] block">
                                     <img src="{{ asset($prod->featured_image) }}" alt="{{ $prod->name }}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
@@ -542,7 +542,7 @@
                                             : '';
                                         $whatsappShareText = $prod->name.' — '.$productPriceLabel."\nCheck website for more details:\n".$productUrl;
                                     @endphp
-                                    <div class="pt-4 border-t border-black/[0.06] space-y-3">
+                                    <div class="pt-4 space-y-3">
                                         <div class="flex items-center justify-between gap-2">
                                             <button
                                                 type="button"
@@ -581,7 +581,7 @@
                     @if ($whatsappNum !== '')
                         <div
                             x-data="{ vipName: '', vipPhone: '' }"
-                            class="mt-14 max-w-3xl mx-auto rounded-3xl bg-white border border-black/[0.08] shadow-lg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
+                            class="mt-14 max-w-3xl mx-auto rounded-3xl bg-white shadow-lg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
                         >
                             <div class="space-y-1.5 md:max-w-xs">
                                 <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -637,9 +637,9 @@
                     ->values();
             @endphp
             @if ($categories->count() > 0)
-            <section id="categories" class="py-20 sm:py-28 bg-white border-t border-black/[0.06]">
+            <section id="categories" class="py-20 sm:py-28 bg-white">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 border-b border-black/[0.08] pb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-6">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-charcoal/50">Departments</span>
                             <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tightest text-brand-charcoal mt-1">
@@ -653,7 +653,7 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
                         @foreach ($categories as $index => $cat)
-                            <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="group relative rounded-2xl overflow-hidden bg-[#f4f4f4] border border-black/[0.06] p-5 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[340px]">
+                            <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="group relative rounded-2xl overflow-hidden bg-[#f4f4f4] shadow-sm p-5 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[340px]">
                                 <div class="flex items-center justify-between mb-3 z-10">
                                     <span class="font-display font-extrabold text-xl text-brand-charcoal/40 group-hover:text-black transition duration-200">
                                         0{{ $index + 1 }}
@@ -693,7 +693,7 @@
                 $location = \App\Models\ShopLocation::where('is_primary', true)->first();
             @endphp
             @if ($location)
-                <section id="boutique" class="py-20 bg-[#fafafa] border-t border-black/[0.06]">
+                <section id="boutique" class="py-20 bg-[#fafafa]">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="bg-black text-white rounded-3xl p-6 sm:p-12 shadow-2xl relative overflow-hidden">
                             <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-brand-pink/20 blur-3xl pointer-events-none"></div>
@@ -738,7 +738,7 @@
 
                                 <!-- Storefront Visual Card -->
                                 <div class="lg:col-span-6">
-                                    <div class="rounded-2xl overflow-hidden border border-white/20 bg-gradient-to-br from-slate-900 to-neutral-900 shadow-2xl relative aspect-[16/10] flex items-center justify-center">
+                                    <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 to-neutral-900 shadow-2xl relative aspect-[16/10] flex items-center justify-center">
                                         @if ($customHeroImage)
                                             <img
                                                 src="{{ str_starts_with($customHeroImage, 'http') ? $customHeroImage : asset($customHeroImage) }}"
@@ -781,7 +781,7 @@
         </aside>
 
         <!-- Minimalist Editorial Footer -->
-        <footer class="bg-white border-t border-black/[0.08] text-brand-charcoal text-xs py-14">
+        <footer class="bg-white shadow-lg text-brand-charcoal text-xs py-14">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
                     <div class="md:col-span-2 space-y-3">
@@ -825,7 +825,7 @@
                     </div>
                 </div>
 
-                <div class="pt-8 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between text-[11px] text-brand-charcoal/50">
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-brand-charcoal/50">
                     <p>&copy; {{ date('Y') }} {{ $brandName }}. All rights reserved.</p>
                 </div>
             </div>

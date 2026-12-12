@@ -171,33 +171,47 @@
                         </div>
 
                         <!-- Card Actions -->
-                        @if(Auth::user()->isAdmin())
-                            <div class="px-3.5 pb-3.5 flex items-center gap-2">
-                                <button
-                                    type="button"
-                                    @click="openEdit({{ $prod->id }})"
-                                    class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer"
-                                >
-                                    Edit
-                                </button>
+                        @php
+                            $productUrl = route('products.show', $prod->slug);
+                            $priceLabel = '₦'.number_format($prod->base_price, 0);
+                        @endphp
+                        <div class="px-3.5 pb-3.5 space-y-2">
+                            <button
+                                type="button"
+                                onclick="window.shareProductToWhatsApp({{ \Illuminate\Support\Js::from($prod->name) }}, {{ \Illuminate\Support\Js::from($priceLabel) }}, {{ \Illuminate\Support\Js::from($productUrl) }}, {{ \Illuminate\Support\Js::from($imgSrc ?: null) }})"
+                                class="w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+                            >
+                                Share to WhatsApp
+                            </button>
 
-                                <form
-                                    method="POST"
-                                    action="{{ route('admin.products.destroy', $prod->id) }}"
-                                    onsubmit="return confirm('Are you sure you want to delete this product?');"
-                                >
-                                    @csrf
-                                    @method('DELETE')
+                            @if(Auth::user()->isAdmin())
+                                <div class="flex items-center gap-2">
                                     <button
-                                        type="submit"
-                                        class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer"
-                                        title="Delete product"
+                                        type="button"
+                                        @click="openEdit({{ $prod->id }})"
+                                        class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer"
                                     >
-                                        Delete
+                                        Edit
                                     </button>
-                                </form>
-                            </div>
-                        @endif
+
+                                    <form
+                                        method="POST"
+                                        action="{{ route('admin.products.destroy', $prod->id) }}"
+                                        onsubmit="return confirm('Are you sure you want to delete this product?');"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
+                                        <button
+                                            type="submit"
+                                            class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer"
+                                            title="Delete product"
+                                        >
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            @endif
+                        </div>
                     </div>
                 @endforeach
             </div>
@@ -340,4 +354,6 @@
             </template>
         @endif
     </div>
+
+    @include('partials.whatsapp-share-script')
 </x-admin-layout>
