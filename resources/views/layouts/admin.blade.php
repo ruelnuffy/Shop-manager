@@ -151,6 +151,7 @@
                             class="absolute left-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200/80 py-1.5 z-50"
                         >
                             <a href="{{ route('admin.product-analytics.index') }}" class="block px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50">Product Clicks &amp; Best Sellers</a>
+                            <a href="{{ route('admin.whatsapp-posts.index') }}" class="block px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50">Daily WhatsApp Posts</a>
                             <a href="{{ route('admin.staff.index') }}" class="block px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50">Staff &amp; Team</a>
                             <a href="{{ route('admin.payroll.index') }}" class="block px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50">Salaries &amp; Payroll</a>
                             <a href="{{ route('admin.ocr.index') }}" class="block px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50">Scan Receipts</a>
@@ -347,6 +348,7 @@
                 <a href="{{ route('admin.reports.index') }}" @click="mobileMenuOpen = false" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-900 shadow-xs">Sales Reports</a>
                 <a href="{{ route('admin.staff.index') }}" @click="mobileMenuOpen = false" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-900 shadow-xs">Staff &amp; Team</a>
                 <a href="{{ route('admin.payroll.index') }}" @click="mobileMenuOpen = false" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-900 shadow-xs">Salaries &amp; Payroll</a>
+                <a href="{{ route('admin.whatsapp-posts.index') }}" @click="mobileMenuOpen = false" class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold shadow-xs">Today's WhatsApp Posts</a>
                 @if (!session()->has('impersonator_id'))
                     <form method="POST" action="{{ route('admin.impersonate-staff') }}">
                         @csrf

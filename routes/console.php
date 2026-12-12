@@ -40,3 +40,7 @@ Schedule::command('ocr:reap-stuck-batches')
 Schedule::command('subscriptions:check-expirations')
     ->dailyAt('09:00')
     ->withoutOverlapping(10);
+
+Schedule::command('whatsapp:send-daily-picks')
+    ->dailyAt('08:30')
+    ->withoutOverlapping(10);

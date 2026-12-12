@@ -249,6 +249,12 @@ Route::prefix('admin')
         Route::get('/reports/export', [Admin\ReportController::class, 'exportCsv'])->name('reports.export');
         Route::get('/visitors', [Admin\VisitorController::class, 'index'])->name('visitors.index');
 
+        // Daily System-Picked WhatsApp Product Posts
+        Route::get('/whatsapp-posts', [Admin\WhatsAppPostController::class, 'index'])->name('whatsapp-posts.index');
+        Route::post('/whatsapp-posts/shuffle', [Admin\WhatsAppPostController::class, 'shuffle'])->name('whatsapp-posts.shuffle');
+        Route::post('/whatsapp-posts/mark-posted', [Admin\WhatsAppPostController::class, 'markPosted'])->name('whatsapp-posts.mark-posted');
+        Route::post('/whatsapp-posts/send-email', [Admin\WhatsAppPostController::class, 'sendEmail'])->name('whatsapp-posts.send-email');
+
         // Store System Notifications (Web & Mobile Alerts)
         Route::get('/notifications', [Admin\NotificationController::class, 'index'])->name('notifications.index');
         Route::get('/notifications/poll', [Admin\NotificationController::class, 'poll'])->name('notifications.poll');

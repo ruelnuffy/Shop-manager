@@ -87,6 +87,11 @@ class CpanelDeployController extends Controller
                     $output = Artisan::output();
                     break;
 
+                case 'send_daily_whatsapp_posts':
+                    Artisan::call('whatsapp:send-daily-picks');
+                    $output = Artisan::output();
+                    break;
+
                 case 'seed_decency_products':
                     $tenantId = 4;
                     $now = now();
