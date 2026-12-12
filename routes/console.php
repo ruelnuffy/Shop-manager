@@ -44,3 +44,14 @@ Schedule::command('subscriptions:check-expirations')
 Schedule::command('whatsapp:send-daily-picks')
     ->dailyAt('08:30')
     ->withoutOverlapping(10);
+
+Artisan::command('app:test-cron-email {email}', function (string $email) {
+    \Illuminate\Support\Facades\Mail::raw(
+        'ShopManager cPanel cron job test succeeded at '.now()->toDateTimeString(),
+        function ($message) use ($email) {
+            $message->to($email)->subject('ShopManager cPanel Cron Test');
+        }
+    );
+    \Illuminate\Support\Facades\Log::info("cPanel cron test email sent to {$email}");
+    $this->info("Sent test email to {$email}");
+})->purpose('Send a one-off cron verification email');
