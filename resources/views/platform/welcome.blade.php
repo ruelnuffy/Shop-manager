@@ -388,17 +388,17 @@
         <!-- ═══════════════════════════════════════════════════════════ -->
         <!-- SECTION 1: ROYAL BLUE HERO CONTENT                          -->
         <!-- ═══════════════════════════════════════════════════════════ -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-6 sm:pt-10 lg:pt-14 pb-12 sm:pb-16 lg:pb-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10 pt-10 sm:pt-14 lg:pt-14 pb-16 sm:pb-20 lg:pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-14 lg:gap-12 items-center">
 
                 <!-- Left: Hero Text & Call to Actions -->
-                <div class="lg:col-span-6 space-y-7 sm:space-y-8 text-center lg:text-left">
-                    <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl lg:text-[60px] xl:text-[68px] tracking-tight leading-[1.06]">
+                <div class="lg:col-span-6 space-y-8 sm:space-y-9 text-center lg:text-left">
+                    <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl lg:text-[60px] xl:text-[68px] tracking-tight leading-[1.08]">
                         Sell anywhere.<br class="hidden sm:inline">
                         It all lands in one place.
                     </h1>
 
-                    <div class="flex items-center justify-center lg:justify-start pt-1">
+                    <div class="flex items-center justify-center lg:justify-start pt-2">
                         <a
                             href="https://wa.me/2349046686176?text=I%20want%20to%20subscribe"
                             target="_blank"
@@ -414,7 +414,7 @@
                 </div>
 
                 <!-- Right: Live 3D Business Mascot Showcase -->
-                <div class="lg:col-span-6 relative mt-4 lg:mt-0">
+                <div class="lg:col-span-6 relative mt-4 sm:mt-6 lg:mt-0">
                     <style>
                         @keyframes heroMascotFloat {
                             0%, 100% { transform: translateY(0px) rotate(0deg); }
