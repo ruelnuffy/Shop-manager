@@ -5,6 +5,19 @@
         : config('app.platform_name', 'ShopManager');
 @endphp
 
+<!-- Layer 0: Always-available Floating PWA Install Button (bottom-left, avoids WhatsApp & mobile nav) -->
+<button
+    id="pwa-floating-btn"
+    type="button"
+    class="hidden fixed bottom-20 left-4 md:bottom-6 md:left-6 z-[65] items-center gap-2 px-3.5 py-2.5 rounded-full bg-slate-900/95 hover:bg-slate-800 text-white text-xs font-bold shadow-xl shadow-slate-950/25 border border-white/15 backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+    aria-label="Install {{ $pwaInstallBrand }} App"
+>
+    <svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+    </svg>
+    <span>Install App</span>
+</button>
+
 <!-- Layer 1: Floating Install Banner (Android/Desktop via beforeinstallprompt + iOS Safari) -->
 <div
     id="pwa-install-banner"
@@ -135,6 +148,7 @@
         }
 
         const DISMISS_KEY = 'shopmanager_pwa_dismissed_until';
+        const floatingBtn = document.getElementById('pwa-floating-btn');
         const banner = document.getElementById('pwa-install-banner');
         const installBtn = document.getElementById('pwa-install-btn');
         const dismissBtn = document.getElementById('pwa-dismiss-btn');
@@ -185,6 +199,18 @@
             banner.classList.remove('flex');
         };
 
+        const showFloatingBtn = function () {
+            if (!floatingBtn) return;
+            floatingBtn.classList.remove('hidden');
+            floatingBtn.classList.add('inline-flex');
+        };
+
+        const hideFloatingBtn = function () {
+            if (!floatingBtn) return;
+            floatingBtn.classList.add('hidden');
+            floatingBtn.classList.remove('inline-flex');
+        };
+
         const openIosModal = function () {
             if (!iosModal) return;
             if (iosNonSafariNote && !isIOSSafari) {
@@ -200,28 +226,7 @@
             iosModal.classList.remove('flex');
         };
 
-        window.addEventListener('beforeinstallprompt', function (event) {
-            event.preventDefault();
-            deferredPrompt = event;
-
-            if (!isDismissed()) {
-                showBanner();
-            }
-        });
-
-        // Double-layer iOS fallback: Safari never fires beforeinstallprompt
-        if (isIOS && !isDismissed()) {
-            if (subtitleEl) {
-                subtitleEl.textContent = 'Tap Install to add to your iPhone Home Screen.';
-            }
-            setTimeout(function () {
-                if (!deferredPrompt) {
-                    showBanner();
-                }
-            }, 1200);
-        }
-
-        installBtn.addEventListener('click', async function () {
+        const triggerInstallFlow = async function () {
             if (deferredPrompt) {
                 deferredPrompt.prompt();
                 try {
@@ -237,8 +242,39 @@
                 return;
             }
 
-            hideBanner();
+            openIosModal();
+        };
+
+        window.addEventListener('beforeinstallprompt', function (event) {
+            event.preventDefault();
+            deferredPrompt = event;
+            showFloatingBtn();
+
+            if (!isDismissed()) {
+                showBanner();
+            }
         });
+
+        // Double-layer iOS fallback: Safari never fires beforeinstallprompt
+        if (isIOS) {
+            showFloatingBtn();
+            if (!isDismissed()) {
+                if (subtitleEl) {
+                    subtitleEl.textContent = 'Tap Install to add to your iPhone Home Screen.';
+                }
+                setTimeout(function () {
+                    if (!deferredPrompt) {
+                        showBanner();
+                    }
+                }, 1200);
+            }
+        }
+
+        if (floatingBtn) {
+            floatingBtn.addEventListener('click', triggerInstallFlow);
+        }
+
+        installBtn.addEventListener('click', triggerInstallFlow);
 
         dismissBtn.addEventListener('click', function () {
             persistDismiss(7);
@@ -265,6 +301,7 @@
         window.addEventListener('appinstalled', function () {
             deferredPrompt = null;
             hideBanner();
+            hideFloatingBtn();
             closeIosModal();
         });
     })();
