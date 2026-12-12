@@ -1,5 +1,5 @@
 <x-admin-layout>
-<div x-data="{ activeTab: 'contact' }" class="space-y-6 max-w-6xl mx-auto pb-16">
+<div x-data="{ activeTab: @js(in_array(request('tab'), ['contact', 'identity', 'hero', 'featured', 'branding'], true) ? request('tab') : 'contact') }" class="space-y-6 max-w-6xl mx-auto pb-16">
     <!-- Header Banner -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
         <div>

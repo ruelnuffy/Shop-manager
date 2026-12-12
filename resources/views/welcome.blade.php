@@ -235,28 +235,36 @@
                     <!-- Trust & Traction Strip -->
                     <div class="mt-8 sm:mt-10 max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 text-left">
                         <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-extrabold shrink-0">✓</span>
+                            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </span>
                             <div class="min-w-0">
                                 <div class="text-xs font-bold text-brand-charcoal truncate">Verified Store</div>
                                 <div class="text-[11px] text-brand-charcoal/55 truncate">100% Authentic Pieces</div>
                             </div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xs font-extrabold shrink-0">⚡</span>
+                            <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                            </span>
                             <div class="min-w-0">
                                 <div class="text-xs font-bold text-brand-charcoal truncate">Fast Delivery</div>
                                 <div class="text-[11px] text-brand-charcoal/55 truncate">Nationwide Dispatch</div>
                             </div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-extrabold shrink-0">🔒</span>
+                            <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                            </span>
                             <div class="min-w-0">
                                 <div class="text-xs font-bold text-brand-charcoal truncate">Secure Checkout</div>
                                 <div class="text-[11px] text-brand-charcoal/55 truncate">Card &amp; Bank Transfer</div>
                             </div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-[#fafafa] border border-black/[0.06] flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-extrabold shrink-0">💬</span>
+                            <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+                            </span>
                             <div class="min-w-0">
                                 <div class="text-xs font-bold text-brand-charcoal truncate">Instant Support</div>
                                 <div class="text-[11px] text-brand-charcoal/55 truncate">Direct {{ $conciergeChatLabel }} Help</div>
@@ -297,25 +305,45 @@
             @endphp
             <section class="py-12 sm:py-16 bg-white border-b border-black/[0.06]">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex items-center justify-between mb-8 border-b border-black/[0.06] pb-4">
+                    <div class="flex items-center justify-between gap-3 mb-8 border-b border-black/[0.06] pb-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-charcoal/50">Storefront Highlights</span>
                             <h2 class="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-brand-charcoal mt-1">
                                 Featured Collections
                             </h2>
                         </div>
-                        <a href="{{ route('products.index') }}" class="text-xs font-bold uppercase tracking-wider text-brand-charcoal hover:text-brand-pink transition">
-                            View All &rarr;
-                        </a>
+                        <div class="flex items-center gap-3">
+                            @auth
+                                @if (Auth::user()->isAdmin() && (! $currentTenant || (int) Auth::user()->tenant_id === (int) $currentTenant->id))
+                                    <a href="{{ route('admin.storefront.edit', ['tab' => 'featured']) }}" class="px-3.5 py-1.5 rounded-full bg-slate-900 text-white hover:bg-brand-pink text-[11px] font-bold uppercase tracking-wider transition">
+                                        Edit Pictures
+                                    </a>
+                                @endif
+                            @endauth
+                            <a href="{{ route('products.index') }}" class="text-xs font-bold uppercase tracking-wider text-brand-charcoal hover:text-brand-pink transition">
+                                View All &rarr;
+                            </a>
+                        </div>
                     </div>
 
+                    @php
+                        $fallbackFeatureImages = \App\Models\Product::where('status', 'active')
+                            ->whereNotNull('featured_image')
+                            ->latest()
+                            ->take(3)
+                            ->pluck('featured_image')
+                            ->values();
+                    @endphp
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
                         @foreach ($storefrontFeaturing as $idx => $feat)
-                            @if (!empty($feat['image']) || !empty($feat['title']))
+                            @php
+                                $featImage = ! empty($feat['image']) ? $feat['image'] : ($fallbackFeatureImages[$idx] ?? null);
+                            @endphp
+                            @if (!empty($featImage) || !empty($feat['title']))
                                 <a href="{{ $feat['link'] ?? route('products.index') }}" class="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-black border border-black/10 shadow-lg hover:shadow-2xl transition duration-500 aspect-[4/3] flex flex-col justify-end p-5 sm:p-6">
-                                    @if (!empty($feat['image']))
+                                    @if (!empty($featImage))
                                         <img
-                                            src="{{ str_starts_with($feat['image'], 'http') ? $feat['image'] : asset($feat['image']) }}"
+                                            src="{{ str_starts_with($featImage, 'http') ? $featImage : asset($featImage) }}"
                                             alt="{{ $feat['title'] ?? 'Feature' }}"
                                             onerror="this.style.display='none'"
                                             class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700 opacity-80 group-hover:opacity-95"
@@ -483,7 +511,7 @@
                                     @if (($prod->link_clicks ?? 0) > 0)
                                         <div class="absolute bottom-3 left-3">
                                             <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/75 backdrop-blur-md text-white border border-white/15">
-                                                🔥 Popular
+                                                Popular
                                             </span>
                                         </div>
                                     @endif
