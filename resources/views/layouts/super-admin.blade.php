@@ -332,7 +332,7 @@
     <!-- MOBILE HORIZONTAL BOTTOM NAVIGATION (< 1024px)            -->
     <!-- ========================================================= -->
     <nav
-        class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 flex flex-row items-stretch justify-around text-[11px] font-medium"
+        class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-8px_30px_rgba(15,23,42,0.06)] flex flex-row items-stretch justify-around text-[11px] font-medium"
         style="padding-bottom: env(safe-area-inset-bottom);"
     >
         <a
@@ -347,15 +347,17 @@
 
         <a
             href="{{ route('super-admin.leads.index') }}"
-            class="flex-1 relative flex flex-col items-center justify-center py-2.5 gap-0.5 {{ request()->routeIs('super-admin.leads.*') ? 'text-indigo-600 font-semibold' : 'text-slate-500' }}"
+            class="flex-1 flex flex-col items-center justify-center py-2.5 gap-0.5 {{ request()->routeIs('super-admin.leads.*') ? 'text-indigo-600 font-semibold' : 'text-slate-500' }}"
         >
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
+            <div class="relative">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+                @if ($navDueLeadsCount > 0)
+                    <span class="absolute -top-1.5 -right-2.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-rose-600 text-white leading-none">{{ $navDueLeadsCount }}</span>
+                @endif
+            </div>
             <span>Leads</span>
-            @if ($navDueLeadsCount > 0)
-                <span class="absolute top-1.5 right-4 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-rose-600 text-white leading-none">{{ $navDueLeadsCount }}</span>
-            @endif
         </a>
 
         <a
