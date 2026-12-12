@@ -211,30 +211,31 @@
 
         <!-- Quick Edit Product Modal -->
         @if(Auth::user()->isAdmin())
-            <div
-                x-show="editModalOpen"
-                x-cloak
-                class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4 overflow-y-auto"
-                style="display: none;"
-            >
+            <template x-teleport="body">
                 <div
-                    @click.outside="closeEdit()"
-                    class="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
-                    style="max-height: 86dvh;"
+                    x-show="editModalOpen"
+                    x-cloak
+                    class="fixed inset-0 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-4"
+                    style="display: none; z-index: 9999;"
                 >
-                    <div class="shrink-0 flex items-center justify-between p-4 sm:p-5 border-b border-slate-100 bg-white">
-                        <div>
-                            <h2 class="text-sm font-extrabold text-slate-900">Edit Product</h2>
-                            <p class="text-[11px] text-slate-500">Update price, title, category, image, or status</p>
+                    <div
+                        @click.outside="closeEdit()"
+                        class="w-full sm:max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
+                        style="max-height: 85dvh; display: flex; flex-direction: column;"
+                    >
+                        <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-100 bg-white" style="flex-shrink: 0;">
+                            <div>
+                                <h2 class="text-sm font-extrabold text-slate-900">Edit Product</h2>
+                                <p class="text-[11px] text-slate-500">Update price, title, category, image, or status</p>
+                            </div>
+                            <button type="button" @click="closeEdit()" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 text-xl leading-none cursor-pointer">&times;</button>
                         </div>
-                        <button type="button" @click="closeEdit()" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 text-xl leading-none cursor-pointer">&times;</button>
-                    </div>
 
-                    <form :action="editing.update_url" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0">
-                        @csrf
-                        @method('PUT')
+                        <form :action="editing.update_url" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0;">
+                            @csrf
+                            @method('PUT')
 
-                        <div class="p-4 sm:p-5 space-y-4 text-xs overflow-y-auto overscroll-contain flex-1 min-h-0" style="-webkit-overflow-scrolling: touch;">
+                            <div class="p-4 sm:p-5 space-y-4 text-xs" style="flex: 1 1 0%; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;">
 
                         <div class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
                             <div class="w-16 h-16 rounded-xl bg-white border border-slate-200 overflow-hidden shrink-0">
@@ -319,7 +320,7 @@
 
                         </div>
 
-                        <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-t border-slate-100 bg-white">
+                        <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-t border-slate-100 bg-white" style="flex-shrink: 0;">
                             <a :href="editing.full_edit_url" class="text-xs font-bold text-indigo-600 hover:underline">
                                 Full Edit (Variants &amp; Gallery) &rarr;
                             </a>
@@ -336,6 +337,7 @@
                     </form>
                 </div>
             </div>
+            </template>
         @endif
     </div>
 </x-admin-layout>
