@@ -9,7 +9,7 @@
 <button
     id="pwa-floating-btn"
     type="button"
-    class="hidden fixed bottom-20 left-4 md:bottom-6 md:left-6 z-[65] items-center gap-2 px-3.5 py-2.5 rounded-full bg-slate-900/95 hover:bg-slate-800 text-white text-xs font-bold shadow-xl shadow-slate-950/25 border border-white/15 backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+    class="inline-flex fixed bottom-20 left-4 md:bottom-6 md:left-6 z-[65] items-center gap-2 px-3.5 py-2.5 rounded-full bg-slate-900/95 hover:bg-slate-800 text-white text-xs font-bold shadow-xl shadow-slate-950/25 border border-white/15 backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
     aria-label="Install {{ $pwaInstallBrand }} App"
 >
     <svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -165,6 +165,10 @@
 
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
         if (isStandalone) {
+            if (floatingBtn) {
+                floatingBtn.classList.add('hidden');
+                floatingBtn.classList.remove('inline-flex');
+            }
             return;
         }
 
@@ -213,7 +217,10 @@
 
         const openIosModal = function () {
             if (!iosModal) return;
-            if (iosNonSafariNote && !isIOSSafari) {
+            if (iosNonSafariNote && isIOS && !isIOSSafari) {
+                iosNonSafariNote.classList.remove('hidden');
+            } else if (iosNonSafariNote && !isIOS) {
+                iosNonSafariNote.textContent = 'On Desktop Chrome/Edge, click the Install icon in the address bar (or Browser Menu → Install App). On Mac Safari, click File → Add to Dock.';
                 iosNonSafariNote.classList.remove('hidden');
             }
             iosModal.classList.remove('hidden');
