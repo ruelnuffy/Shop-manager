@@ -137,11 +137,20 @@ Route::get('/storefront', function (Request $request) {
         app(CurrentTenant::class)->set($tenant);
     }
 
-    return view('welcome');
+    $template = $tenant?->setting('storefront.template', 'classic') === 'modern'
+        ? 'store.templates.modern'
+        : 'welcome';
+
+    return view($template);
 })->name('storefront');
 
 Route::get('/s/{slug}', function () {
-    return view('welcome');
+    $tenant = app(CurrentTenant::class)->get();
+    $template = $tenant?->setting('storefront.template', 'classic') === 'modern'
+        ? 'store.templates.modern'
+        : 'welcome';
+
+    return view($template);
 })->name('store.share');
 
 Route::get('/products', [Store\ProductController::class, 'index'])->name('products.index');

@@ -70,6 +70,7 @@ class StorefrontController extends Controller
             'about_text' => 'nullable|string|max:2000',
 
             // Hero section customization
+            'storefront_template' => 'nullable|string|in:classic,modern',
             'hero_title' => 'nullable|string|max:255',
             'hero_subtitle' => 'nullable|string|max:500',
             'hero_badge' => 'nullable|string|max:100',
@@ -173,7 +174,10 @@ class StorefrontController extends Controller
             data_set($settings, 'storefront.about_text', $request->input('about_text'));
         }
 
-        // 4. Hero Section
+        // 4. Hero Section & Storefront Template
+        if ($request->filled('storefront_template')) {
+            data_set($settings, 'storefront.template', $request->input('storefront_template'));
+        }
         if ($request->has('hero_title')) {
             data_set($settings, 'storefront.hero_title', $request->input('hero_title'));
         }

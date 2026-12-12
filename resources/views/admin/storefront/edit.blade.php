@@ -93,14 +93,14 @@
 
                 <div class="h-4 w-px bg-slate-300/80 shrink-0 transition-opacity" :class="(activeTab === 'featured' || activeTab === 'branding') ? 'opacity-0' : 'opacity-100'"></div>
 
-                <!-- Tab 5: About & Colors -->
+                <!-- Tab 5: Template & Colors -->
                 <button
                     type="button"
                     @click="activeTab = 'branding'"
                     :class="activeTab === 'branding' ? 'bg-white text-slate-900 shadow-[0_1px_3px_rgba(0,0,0,0.08)] font-semibold' : 'text-slate-600 hover:text-slate-900 font-medium'"
                     class="flex-1 min-w-[110px] py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-sm text-center transition-all duration-150 cursor-pointer select-none whitespace-nowrap"
                 >
-                    About &amp; Colors
+                    Template &amp; Colors
                 </button>
             </div>
         </div>
@@ -1035,6 +1035,58 @@
                         <p class="text-xs text-slate-500 mt-0.5">
                             A friendly about story and colors that fit your shop's vibe across buttons, checkout slips, and footers.
                         </p>
+                    </div>
+                </div>
+
+                <!-- Storefront Template Switcher -->
+                @php
+                    $selectedTemplate = old('storefront_template', $storefront['template'] ?? 'classic');
+                @endphp
+                <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3 shadow-xs">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-900">
+                            Storefront UI Template
+                        </label>
+                        <p class="text-[11px] text-slate-500 mt-0.5">
+                            Switch how your online store looks to shoppers anytime — your products, colors, and links stay the same.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="relative flex items-start gap-3 p-4 rounded-2xl bg-white border-2 cursor-pointer transition {{ $selectedTemplate === 'classic' ? 'border-slate-900 ring-2 ring-slate-900/10' : 'border-slate-200 hover:border-slate-300' }}">
+                            <input
+                                type="radio"
+                                name="storefront_template"
+                                value="classic"
+                                {{ $selectedTemplate === 'classic' ? 'checked' : '' }}
+                                class="mt-0.5 text-slate-900 focus:ring-slate-900"
+                            >
+                            <div class="space-y-1">
+                                <div class="text-xs font-bold text-slate-900">Classic Editorial</div>
+                                <p class="text-[11px] text-slate-500 leading-relaxed">
+                                    Statement brand headline, full-width hero banner, featured collections, and classic product cards.
+                                </p>
+                            </div>
+                        </label>
+
+                        <label class="relative flex items-start gap-3 p-4 rounded-2xl bg-white border-2 cursor-pointer transition {{ $selectedTemplate === 'modern' ? 'border-indigo-600 ring-2 ring-indigo-600/10' : 'border-slate-200 hover:border-slate-300' }}">
+                            <input
+                                type="radio"
+                                name="storefront_template"
+                                value="modern"
+                                {{ $selectedTemplate === 'modern' ? 'checked' : '' }}
+                                class="mt-0.5 text-indigo-600 focus:ring-indigo-600"
+                            >
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-bold text-slate-900">Modern Boutique Grid</span>
+                                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase bg-indigo-50 text-indigo-700">New</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 leading-relaxed">
+                                    Split hero, instant category filter pills, 2-column mobile shop grid, and fast WhatsApp checkout.
+                                </p>
+                            </div>
+                        </label>
                     </div>
                 </div>
 
