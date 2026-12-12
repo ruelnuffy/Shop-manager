@@ -13,7 +13,7 @@ class SendDailyWhatsAppPicks extends Command
      *
      * @var string
      */
-    protected $signature = 'whatsapp:send-daily-picks {--force : Re-send even if already notified today}';
+    protected $signature = 'whatsapp:send-daily-picks {--tenant= : Optional tenant slug or ID} {--force : Re-send even if already notified today}';
 
     /**
      * The console command description.
@@ -28,9 +28,18 @@ class SendDailyWhatsAppPicks extends Command
     public function handle(WhatsAppDailyPostService $service): int
     {
         $force = (bool) $this->option('force');
+        $tenantFilter = $this->option('tenant');
         $sentCount = 0;
 
-        $tenants = Tenant::where('status', 'active')->get();
+        $tenants = Tenant::where('status', 'active')
+            ->when(filled($tenantFilter), function ($q) use ($tenantFilter) {
+                if (ctype_digit((string) $tenantFilter)) {
+                    $q->where('id', (int) $tenantFilter);
+                } else {
+                    $q->where('slug', $tenantFilter);
+                }
+            })
+            ->get();
 
         foreach ($tenants as $tenant) {
             $post = $service->getOrCreateForDate($tenant, now());

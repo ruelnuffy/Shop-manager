@@ -75,7 +75,7 @@ class WhatsAppDailyPostService
         $baseQuery = Product::withoutTenancy()
             ->where('tenant_id', $tenant->id)
             ->where('status', 'active')
-            ->withSum('activeVariants as total_stock', 'stock_quantity');
+            ->withSum(['activeVariants as total_stock' => fn ($q) => $q->withoutTenancy()], 'stock_quantity');
 
         $fresh = (clone $baseQuery)
             ->when($avoidIds !== [], fn ($q) => $q->whereNotIn('id', $avoidIds))
@@ -117,7 +117,7 @@ class WhatsAppDailyPostService
         $products = Product::withoutTenancy()
             ->where('tenant_id', $post->tenant_id)
             ->whereIn('id', $ids)
-            ->with('activeVariants')
+            ->with(['activeVariants' => fn ($q) => $q->withoutTenancy()])
             ->get()
             ->keyBy('id');
 

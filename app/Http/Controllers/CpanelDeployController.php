@@ -88,7 +88,14 @@ class CpanelDeployController extends Controller
                     break;
 
                 case 'send_daily_whatsapp_posts':
-                    Artisan::call('whatsapp:send-daily-picks');
+                    $params = [];
+                    if ($tenantArg = request()->query('tenant')) {
+                        $params['--tenant'] = (string) $tenantArg;
+                    }
+                    if (request()->boolean('force')) {
+                        $params['--force'] = true;
+                    }
+                    Artisan::call('whatsapp:send-daily-picks', $params);
                     $output = Artisan::output();
                     break;
 
