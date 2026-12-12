@@ -763,37 +763,6 @@
             @endif
         </main>
 
-        <!-- LUXURY STORE MOBILE BOTTOM BAR (< 768px) -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-black/[0.08] z-40 px-3 py-2 flex items-center justify-around shadow-xl">
-            <a href="/" class="flex flex-col items-center gap-0.5 text-brand-charcoal hover:text-brand-pink transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Home</span>
-            </a>
-            <a href="{{ route('products.index') }}" class="flex flex-col items-center gap-0.5 text-brand-charcoal/70 hover:text-brand-pink transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Catalog</span>
-            </a>
-            <a href="{{ route('store.location') }}" class="flex flex-col items-center gap-0.5 text-brand-charcoal/70 hover:text-brand-pink transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Atelier</span>
-            </a>
-            <a href="{{ route('cart.index') }}" class="flex flex-col items-center gap-0.5 text-brand-charcoal/70 hover:text-brand-pink transition relative">
-                <div class="relative">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                    @if ($cartCount > 0)
-                        <span class="absolute -top-1 -right-2 px-1.5 py-0.2 rounded-full bg-brand-pink text-white text-[9px] font-bold leading-none">{{ $cartCount }}</span>
-                    @endif
-                </div>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Bag</span>
-            </a>
-            @if ($whatsappUrl !== '')
-                <a href="{{ $whatsappUrl }}" target="_blank" class="flex flex-col items-center gap-0.5 text-emerald-600 hover:text-emerald-700 transition">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.01 2.002C6.49 2.002 2.01 6.48 2.01 12c0 1.8.48 3.55 1.39 5.09L2 22l5.06-1.33c1.49.82 3.17 1.25 4.95 1.25 5.52 0 10-4.48 10-10 0-5.52-4.48-9.998-10-9.998zm0 18.28c-1.57 0-3.1-.42-4.44-1.21l-.32-.19-3.3.87.88-3.21-.21-.33C3.78 14.84 3.34 13.45 3.34 12c0-4.78 3.89-8.67 8.67-8.67 4.78 0 8.67 3.89 8.67 8.67 0 4.78-3.89 8.67-8.67 8.67zm4.76-6.49c-.26-.13-1.54-.76-1.78-.85-.24-.09-.41-.13-.59.13-.17.26-.68.85-.83 1.02-.15.17-.31.2-.57.07-.26-.13-1.1-.41-2.1-1.3-.78-.7-1.3-1.56-1.45-1.82-.15-.26-.02-.4.11-.53.12-.12.26-.31.39-.46.13-.15.17-.26.26-.43.09-.17.04-.33-.02-.46-.07-.13-.59-1.42-.81-1.95-.21-.51-.43-.44-.59-.45h-.51c-.17 0-.46.07-.7.33-.24.26-.92.9-.92 2.2 0 1.3 1.13 2.56 1.28 2.74.15.17 2.19 3.34 5.3 4.69.74.32 1.32.51 1.77.65.74.24 1.42.2 1.96.12.6-.09 1.54-.63 1.76-1.24.22-.61.22-1.13.15-1.24-.07-.11-.24-.17-.5-.3z"/></svg>
-                    <span class="text-[9px] font-bold uppercase tracking-wider">WhatsApp</span>
-                </a>
-            @endif
-        </nav>
-
         <!-- DESKTOP CONCIERGE FLOATING BUTTONS (>= 768px) -->
         <aside class="hidden md:flex fixed bottom-8 right-8 z-40 items-center gap-3">
             @if ($isConciergeEnabled && $whatsappUrl !== '')
